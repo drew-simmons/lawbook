@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "findings": [
+    {
+      "rule": "no-orphan-todos",
+      "path": "tests/baseline.test.ts",
+      "message": "link the comment to an issue, such as TODO(#123), or do it now",
+      "count": 12
+    },
+    {
+      "rule": "no-orphan-todos",
+      "path": "tests/candidates.test.ts",
+      "message": "link the comment to an issue, such as TODO(#123), or do it now",
+      "count": 28
+    },
+    {
+      "rule": "no-orphan-todos",
+      "path": "tests/check.test.ts",
+      "message": "link the comment to an issue, such as TODO(#123), or do it now",
+      "count": 24
+    },
+    {
+      "rule": "no-orphan-todos",
+      "path": "tests/example.test.ts",
+      "message": "link the comment to an issue, such as TODO(#123), or do it now",
+      "count": 1
+    },
+    {
+      "rule": "no-orphan-todos",
+      "path": "tests/extends.test.ts",
+      "message": "link the comment to an issue, such as TODO(#123), or do it now",
+      "count": 2
+    },
+    {
+      "rule": "no-orphan-todos",
+      "path": "tests/llm.test.ts",
+      "message": "link the comment to an issue, such as TODO(#123), or do it now",
+      "count": 2
+    },
+    {
+      "rule": "no-orphan-todos",
+      "path": "tests/plan.test.ts",
+      "message": "link the comment to an issue, such as TODO(#123), or do it now",
+      "count": 1
+    },
+    {
+      "rule": "no-orphan-todos",
+      "path": "tests/suppress.test.ts",
+      "message": "link the comment to an issue, such as TODO(#123), or do it now",
+      "count": 7
+    }
+  ]
+}

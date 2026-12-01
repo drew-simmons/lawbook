@@ -27,6 +27,7 @@ node eval/run.ts            # scores detectors, and the LLM runs if present
 node eval/run.ts --show     # lists dev cases a detector gets wrong
 node eval/realism.ts        # runs detectors over lawbook's own src and tests
 node eval/report.ts eval/report.html out.html  # builds the report page from results/
+node eval/fast-check.ts src/cli.ts  # the Claude Code fast tier, on changed lines
 ```
 
 The LLM baseline is lawbook's own `test` command, one request per case:

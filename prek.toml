@@ -22,4 +22,5 @@ hooks = [
   { id = "lint", name = "oxlint and oxfmt", entry = "pnpm run lint", language = "system", pass_filenames = false, files = '\.(ts|json|ya?ml|toml)$' },
   { id = "typecheck", name = "tsc", entry = "pnpm run typecheck", language = "system", pass_filenames = false, files = '^((src|tests)/.*\.ts|[^/]*\.config\.ts|package\.json|pnpm-lock\.yaml|tsconfig\.json)$' },
   { id = "test", name = "vitest", entry = "pnpm test", language = "system", pass_filenames = false, files = '^((src|tests)/.*\.ts|[^/]*\.config\.ts|package\.json|pnpm-lock\.yaml|tsconfig\.json)$' },
+  { id = "lawbook", name = "lawbook deterministic rules", entry = "node src/bin.ts check . -c scripts/claude/lawbook.yaml --no-llm --baseline scripts/claude/lawbook-baseline.json --files", language = "system", files = '\.ts$', exclude = '^(eval|docs)/' },
 ]
