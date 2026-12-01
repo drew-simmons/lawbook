@@ -1,0 +1,220 @@
+<title>Lawbook Detector Benchmark</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="web.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@ui-sdk/web@0.1.0-beta.20/browser/web.js"></script>
+<style>
+/* VOICE work: a benchmark write-up for the maintainer deciding what lawbook should become
+   IDEA a central bank bulletin: finding as the title, one exact chart, a ruled column of figures
+   PICTURE dumbbell rows, one per standard: detector F1 against LLM F1 on held-out cases, hybrid tick, verdict
+   COLOUR white ground, ink #14161a, deep teal for detectors, ink grey for the LLM, ochre tick for hybrid
+   TYPE Libre Caslon Text for titles and big figures + Inter for text
+   LAYOUT laptop: title across, chart two-thirds with figure column one-third; phone: title, chart, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--soft:light-dark(#5b6168,#9aa6a8);--rule:light-dark(#e3e5e8,#24302f);--det:light-dark(#0b5d63,#4fc3c9);--llm:light-dark(#6e737a,#b9c0c2);--hyb:light-dark(#b07a12,#e8b64c);--tint:light-dark(#f2f6f6,#121d1f);--ui-primary:var(--det);--ui-font-sans:Inter,system-ui,sans-serif;--ui-background:var(--bg);--ui-foreground:var(--ink);--ui-border:var(--rule)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.big{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.2vw,50px);max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
+.lede{font-size:17px;max-width:68ch;color:var(--ink);margin:14px 0 0}
+.muted{color:var(--soft)}
+.first{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:28px;align-items:start}
+.figs{border-top:2px solid var(--ink)}
+.fig-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.big{font-size:clamp(28px,3vw,38px);white-space:nowrap}
+.fig-row p{margin:0;font-size:14px}
+.chart-head{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-bottom:6px}
+.key{display:inline-flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.tick{width:3px;height:13px;display:inline-block;background:var(--hyb)}
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.track{position:relative;height:22px}
+.track .line{position:absolute;top:10px;height:2px;background:var(--rule)}
+.track .gap{position:absolute;top:10px;height:2px}
+.track .pt{position:absolute;top:5px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+.track .hy{position:absolute;top:3px;width:3px;height:16px;margin-left:-1.5px;background:var(--hyb)}
+.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:12px;font-size:12px;color:var(--soft);padding-top:4px}
+.axis .ticks{position:relative;height:16px}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.verdict{font-size:12px;font-weight:600;text-align:right;white-space:nowrap}
+.v-DET{color:var(--det)}.v-LLM{color:var(--llm)}.v-HYBRID{color:var(--hyb)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.case{padding:12px 0;border-bottom:1px solid var(--rule)}
+.case b{font-weight:600}
+.case p{margin:4px 0 0;font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--tint);margin-left:6px}
+ui-tabs-list{margin-bottom:8px}
+ul.tight{margin:8px 0 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:860px){.first,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:8px}.row{font-size:13px}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1 id="title">Deterministic detectors</h1>
+  <p class="lede" id="lede"></p>
+  <div class="first">
+    <div>
+      <div class="chart-head">
+        <span class="key"><span class="dot" style="background:var(--det)"></span>ast-grep, oxlint, jscpd, regex</span>
+        <span class="key"><span class="dot" style="background:var(--llm)"></span>LLM <code>standard</code> rule (Claude Haiku 5.5)</span>
+        <span class="key"><span class="tick"></span>Hybrid: detector first, LLM on the rest</span>
+      </div>
+      <div class="rows" id="rows"></div>
+      <div class="axis"><span>F1 on held-out cases, 10 per standard</span><div class="ticks" id="ticks"></div><span></span></div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--tint)"><div class="wrap grid2">
+  <div>
+    <h2>How far to trust it</h2>
+    <ul class="tight" id="trust"></ul>
+  </div>
+  <div>
+    <h2>Recommendation</h2>
+    <ul class="tight" id="recommend"></ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Where each side got it wrong</h2>
+  <p class="muted" style="margin:0 0 12px">Held-out cases only. The label reason is mine; the LLM reason is from run 1.</p>
+  <ui-tabs default-value="det">
+    <ui-tabs-list aria-label="Misclassified cases">
+      <ui-tabs-tab value="det"><button id="tab-det">Detector wrong</button></ui-tabs-tab>
+      <ui-tabs-tab value="llm"><button id="tab-llm">LLM wrong</button></ui-tabs-tab>
+      <ui-tabs-tab value="flip"><button id="tab-flip">LLM flipped</button></ui-tabs-tab>
+    </ui-tabs-list>
+    <ui-tabs-panel value="det"><div id="list-det"></div></ui-tabs-panel>
+    <ui-tabs-panel value="llm"><div id="list-llm"></div></ui-tabs-panel>
+    <ui-tabs-panel value="flip"><div id="list-flip"></div></ui-tabs-panel>
+  </ui-tabs>
+</div></section>
+
+<section class="band" style="background:var(--tint)"><div class="wrap grid2">
+  <div>
+    <h2>On real code: lawbook's own src</h2>
+    <p class="muted" style="margin:0 0 10px">34 files, judged by both. No labels, so this measures agreement, not accuracy.</p>
+    <div class="scroll"><table id="agree"></table></div>
+  </div>
+  <div>
+    <h2>Files each detector flags</h2>
+    <p class="muted" style="margin:0 0 10px">Lawbook's <code>src</code> (34 files) and <code>tests</code> (25 files).</p>
+    <div class="scroll"><table id="volume"></table></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Method</h2>
+  <ul class="tight" id="method"></ul>
+</div></section>
+
+<script>
+{
+const D = /*DATA*/null;
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const f2 = (v) => v.toFixed(2);
+const pctOf = (v) => `${Math.round(v * 100)}%`;
+const verdict = (s) => s.test.f1 >= s.llm.f1 - 0.05 ? "DET" : (s.hybrid.f1 >= s.llm.f1 - 1e-9 && s.hybridSavedShare >= 0.3 ? "HYBRID" : "LLM");
+const label = { DET: "Detectors", HYBRID: "Hybrid", LLM: "LLM" };
+const rules = D.summaries.map((s) => ({ ...s, v: verdict(s) })).sort((a, b) => (b.test.f1 - b.llm.f1) - (a.test.f1 - a.llm.f1));
+const counts = { DET: 0, HYBRID: 0, LLM: 0 };
+rules.forEach((r) => counts[r.v]++);
+const T = D.totals;
+document.getElementById("title").textContent = `Detectors can replace the LLM on ${counts.DET} of ${rules.length} standards, not all of them`;
+document.getElementById("lede").textContent = `On 130 held-out cases, ast-grep, oxlint, jscpd and regex rules scored F1 ${f2(T.detTest.f1)} against ${f2(T.llmTest.f1)} for the LLM, with no requests and in about a second. They tie or win where the standard names a syntactic shape, and fall short where it asks what code means. Running the detectors first and sending only their passes to the LLM scored ${f2(T.hybridTest.f1)}.`;
+
+const LO = 0.4, HI = 1;
+const x = (v) => `${((Math.max(LO, v) - LO) / (HI - LO)) * 100}%`;
+document.getElementById("rows").innerHTML = rules.map((r) => {
+  const a = Math.min(r.test.f1, r.llm.f1), b = Math.max(r.test.f1, r.llm.f1);
+  const color = r.test.f1 >= r.llm.f1 ? "var(--det)" : "var(--llm)";
+  return `<div class="row"><span>${esc(r.rule)}</span><div class="track" title="detector ${f2(r.test.f1)}, LLM ${f2(r.llm.f1)}, hybrid ${f2(r.hybrid.f1)}">
+    <div class="line" style="left:0;right:0"></div><div class="gap" style="left:${x(a)};width:calc(${x(b)} - ${x(a)});background:${color}"></div>
+    <div class="hy" style="left:${x(r.hybrid.f1)}"></div>
+    <div class="pt" style="left:${x(r.llm.f1)};background:var(--llm)"></div><div class="pt" style="left:${x(r.test.f1)};background:var(--det)"></div>
+  </div><span class="verdict v-${r.v}">${label[r.v]}</span></div>`;
+}).join("");
+document.getElementById("ticks").innerHTML = [0.4, 0.6, 0.8, 1].map((t) => `<span style="left:${x(t)}">${t.toFixed(1)}</span>`).join("");
+
+const runSecs = D.timing.map((line) => Number(line.match(/seconds (\d+)/)?.[1] ?? 0));
+const detMs = D.summaries.reduce((sum, s) => sum + s.ms, 0);
+const flips = D.summaries.reduce((sum, s) => sum + (s.llmFlips ?? 0), 0);
+const u = D.realismUsage;
+const tokensPerReq = u ? Math.round((u.inputTokens + u.outputTokens + u.cacheReadInputTokens + u.cacheCreationInputTokens) / u.requests) : null;
+const figs = [
+  [f2(T.detTest.f1), `Detector F1 on held-out cases (precision ${f2(T.detTest.precision)}, recall ${f2(T.detTest.recall)}).`],
+  [f2(T.llmTest.f1), `LLM F1 on the same cases (precision ${f2(T.llmTest.precision)}, recall ${f2(T.llmTest.recall)}).`],
+  [`${(detMs / 1000).toFixed(1)} s`, `Detectors on all 260 cases. The LLM took ${runSecs[0]} s and 130 requests for the 130 held-out cases${tokensPerReq ? `, about ${(tokensPerReq / 1000).toFixed(1)}k tokens each` : ""}.`],
+  [`${flips}`, `Held-out cases where two identical LLM runs disagreed. Detectors gave the same answer every run.`],
+  [`${counts.DET} · ${counts.HYBRID} · ${counts.LLM}`, "Standards that go to detectors, hybrid, or stay LLM under the rule set before the run."],
+];
+document.getElementById("figs").innerHTML = figs.map(([n, t]) => `<div class="fig-row"><span class="big">${esc(n)}</span><p>${esc(t)}</p></div>`).join("");
+
+document.getElementById("trust").innerHTML = [
+  `The F1 gap of ${f2(T.llmTest.f1 - T.detTest.f1)} is real but small: a paired bootstrap puts it between 0.01 and 0.16, and McNemar's test gives p = 0.15 (8 cases only the detectors got right, 16 only the LLM did).`,
+  `Each standard has 10 held-out cases, so one case moves its F1 by about 0.1. Read the per-standard verdicts as leanings, not results.`,
+  `Tuning on dev raised detector F1 there from ${f2(D.v1Totals.detDev.f1)} to ${f2(T.detDev.f1)} but on held-out cases only from ${f2(D.v1Totals.detTest.f1)} to ${f2(T.detTest.f1)}. The rest of the tuning gain was overfitting.`,
+  "One person wrote the cases, the labels and the detectors, which favors the detectors. The corpus hash was taken before any detector existed, and tuning saw dev cases only.",
+  "Several LLM \"errors\" look like fair strictness, for example a retry that catches every error. Spot-check those labels before trusting the LLM's precision.",
+  "TypeScript only. Real code is messier than 20-line cases: on lawbook's src the two disagreed on 18 to 38% of files.",
+].map((t) => `<li>${esc(t)}</li>`).join("");
+
+const byV = (v) => rules.filter((r) => r.v === v).map((r) => r.rule).join(", ") || "none";
+document.getElementById("recommend").innerHTML = [
+  `Do not drop the LLM. No detector caught a contradicting comment, a broken substitution contract, or two levels of abstraction in one function.`,
+  `Move to detectors: ${rules.filter((r) => r.v === "DET" && r.test.f1 >= 0.95).map((r) => r.rule).join(", ")}. Their rules are syntactic (nesting depth, timeouts, test shape), and the detectors scored F1 1.00.`,
+  `Detectors also win ${rules.filter((r) => r.v === "DET" && r.test.f1 < 0.95).map((r) => r.rule).join(" and ")}, but because the LLM flags passing code there (precision ${rules.filter((r) => r.v === "DET" && r.test.f1 < 0.95).map((r) => f2(r.llm.precision)).join(" and ")}), not because the detectors are strong. Check those labels before moving them.`,
+  `Run hybrid: ${byV("HYBRID")}. A detector hit is final and skips the request.`,
+  `Keep as LLM: ${byV("LLM")}.`,
+  "To ship this, add an ast rule kind on @ast-grep/napi and a run kind that reads a linter's JSON or SARIF output, then let fixtures test every rule kind. Then lawbook check --no-llm stops being a skip and becomes a real mode.",
+].map((t) => `<li>${esc(t)}</li>`).join("");
+
+const caseHtml = (c, mode) => {
+  const llm = c.llm.join(" then ");
+  const ids = c.ids.length ? ` <span class="tag">${esc(c.ids.join(", "))}</span>` : "";
+  const body = mode === "det"
+    ? `Labeled ${esc(c.label)}: ${esc(c.why)}. Detectors said ${esc(c.det)}${ids}.`
+    : `Labeled ${esc(c.label)}: ${esc(c.why)}. LLM said ${esc(llm)}. ${esc(c.reason)}`;
+  return `<div class="case"><b>${esc(c.rule)}/${esc(c.file)}</b><p>${body}</p></div>`;
+};
+const lists = {
+  det: D.misses.filter((c) => c.det !== c.label),
+  llm: D.misses.filter((c) => c.llm[0] !== undefined && c.llm[0] !== c.label),
+  flip: D.misses.filter((c) => new Set(c.llm).size > 1),
+};
+for (const [k, list] of Object.entries(lists)) {
+  document.getElementById(`list-${k}`).innerHTML = list.map((c) => caseHtml(c, k)).join("") || `<p class="muted">None.</p>`;
+  document.getElementById(`tab-${k}`).textContent += ` (${list.length})`;
+}
+
+document.getElementById("agree").innerHTML = `<thead><tr><th>Standard</th><th class="n">Both fail</th><th class="n">Detector only</th><th class="n">LLM only</th><th class="n">Both pass</th><th class="n">Agree</th></tr></thead><tbody>` +
+  D.agreement.map((a) => `<tr><td>${esc(a.rule)}</td><td class="n">${a.both}</td><td class="n">${a.detOnly}</td><td class="n">${a.llmOnly}</td><td class="n">${a.neither}</td><td class="n">${pctOf((a.both + a.neither) / a.judged)}</td></tr>`).join("") + "</tbody>";
+document.getElementById("volume").innerHTML = `<thead><tr><th>Standard</th><th class="n">Flagged</th><th>Top detector</th></tr></thead><tbody>` +
+  D.realism.slice().sort((a, b) => b.flagged / b.files - a.flagged / a.files).map((r) => `<tr><td>${esc(r.rule)}</td><td class="n">${r.flagged}/${r.files}</td><td>${r.top.length ? `<code>${esc(r.top[0][0])}</code>` : "–"}</td></tr>`).join("") + "</tbody>";
+
+document.getElementById("method").innerHTML = [
+  "Corpus: 20 TypeScript files per standard in examples/clean-code.lawbook.yaml, 10 that meet it and 10 that break it, including the exemptions each standard names. 260 files in all, with neutral names so the path gives the model no hint.",
+  "Split: half of each label to dev and half to held-out, by a seeded hash, before any detector was written.",
+  "Detectors: oxlint rule configs (max-depth, no-magic-numbers, id-denylist, vitest rules and more), ast-grep YAML rules run in process through @ast-grep/napi, jscpd for clones inside one file, and regex rules shaped like lawbook's forbid. A file fails when any detector reports on it.",
+  "LLM: lawbook test with fixtures pointing at the held-out cases, run twice with --no-cache on the default claude-code provider.",
+  "Decision rule, fixed before the run: detectors win a standard when their held-out F1 is within 0.05 of the LLM's. Hybrid wins when it matches the LLM's F1 and skips at least 30% of requests.",
+  "A limit found on the way: ast-grep's relational rules take the first match and do not backtrack, so one rule cannot join names across nodes, such as a three-deep inheritance chain. That needs a few lines of code over the AST, not YAML.",
+  "Everything lives in eval/ in the repo. node eval/run.ts reproduces the detector numbers exactly.",
+].map((t) => `<li>${esc(t)}</li>`).join("");
+}
+</script>

@@ -1,0 +1,5 @@
+id: inline-url
+rule:
+  any: [{ kind: string }, { kind: template_string }]
+  regex: '^["''`]https?://'
+  inside: { kind: arguments, stopBy: end }

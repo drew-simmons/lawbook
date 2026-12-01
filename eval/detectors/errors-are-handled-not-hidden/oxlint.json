@@ -1,0 +1,5 @@
+{
+  "categories": { "correctness": "off" },
+  "plugins": [],
+  "rules": { "no-empty": ["error", { "allowEmptyCatch": false }], "no-useless-catch": "error" }
+}

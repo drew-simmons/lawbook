@@ -1,0 +1,20 @@
+c01.ts	fail	session timeout as a bare millisecond literal
+c02.ts	fail	retry count, status code, and backoff inline
+c03.ts	fail	API base URL repeated inline
+c04.ts	fail	password length limits inline
+c05.ts	fail	storage key restated three times
+c06.ts	fail	format strings inline
+c07.ts	fail	tax rate and shipping prices inline
+c08.ts	fail	280 and 277 limits with no name
+c09.ts	fail	role numbers 2 and 3 carry meaning without names
+c10.ts	fail	positional retry numbers with no names
+c11.ts	pass	timeouts, limits, and status codes are named constants
+c12.ts	pass	only 0, 1, -1, and the empty string
+c13.ts	pass	100 and 0 obvious from the function names
+c14.ts	pass	indexes and separators obvious from context
+c15.ts	pass	unit conversion constants are named
+c16.ts	pass	status codes bound in an enum
+c17.ts	pass	discriminant strings read as their meaning
+c18.ts	pass	padStart(2, "0") is plain formatting
+c19.ts	pass	literals bound to named defaults
+c20.ts	pass	math constants obvious from context

@@ -1,0 +1,29 @@
+id: vague-class-name
+rule:
+  kind: type_identifier
+  inside: { kind: class_declaration }
+  regex: "(Manager|Helper|Util|Utils|Processor|Handler)$"
+---
+id: type-in-name
+rule:
+  kind: identifier
+  regex: "^[a-z]\\w*(Object|Array|String|Number|List|Map|Dict)$"
+---
+id: boolean-not-a-question
+rule:
+  kind: variable_declarator
+  has: { field: name, regex: "^(flag|check|status|state|ok|done)$" }
+---
+id: predicate-returns-non-boolean
+rule:
+  kind: function_declaration
+  all:
+    - has: { field: name, regex: "^(is|has|can|should)[A-Z]" }
+    - has: { field: return_type, not: { regex: "boolean" } }
+---
+id: getter-mutates
+rule:
+  kind: function_declaration
+  all:
+    - has: { field: name, regex: "^get[A-Z]" }
+    - has: { pattern: $X.delete($$$), stopBy: end }

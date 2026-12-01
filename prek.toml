@@ -8,8 +8,8 @@ hooks = [
   { id = "check-merge-conflict" },
   { id = "check-symlinks" },
   { id = "check-toml" },
-  # pnpm writes the lockfile as more than one YAML document.
-  { id = "check-yaml", exclude = '^(docs/)?pnpm-lock\.yaml$' },
+  # pnpm writes the lockfile, and ast-grep rule files hold, more than one YAML document.
+  { id = "check-yaml", exclude = '^((docs|eval)/)?pnpm-lock\.yaml$|^eval/detectors/.*\.yml$' },
   { id = "detect-private-key" },
   { id = "end-of-file-fixer" },
   { id = "mixed-line-ending", args = ["--fix=lf"] },

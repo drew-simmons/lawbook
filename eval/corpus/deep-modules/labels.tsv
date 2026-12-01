@@ -1,0 +1,20 @@
+c01.ts	fail	exports every internal helper and constant
+c02.ts	fail	returns the mutable internal array
+c03.ts	fail	every method forwards to the repo with the same signature
+c04.ts	fail	pg types leak into the signature
+c05.ts	fail	shallow getters and setters, no behavior
+c06.ts	fail	callers must know a hidden call order
+c07.ts	fail	exports mutable internal state
+c08.ts	fail	shallow wrapper that only forwards
+c09.ts	fail	interface leaks implementation knobs
+c10.ts	fail	returns the internal handler map
+c11.ts	pass	one documented export over private helpers
+c12.ts	pass	returns a copy, small surface
+c13.ts	pass	plain data types only, exempt
+c14.ts	pass	one method over caching and request coalescing
+c15.ts	pass	one method over a sliding window
+c16.ts	pass	two documented functions over atomic writes
+c17.ts	pass	returns copies and an unsubscribe, hides the map
+c18.ts	pass	one export, private helper
+c19.ts	pass	one documented function and its type
+c20.ts	pass	two documented methods over a priority queue

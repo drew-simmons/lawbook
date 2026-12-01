@@ -1,0 +1,4704 @@
+{
+  "llmRuns": 1,
+  "summaries": [
+    {
+      "rule": "comments-say-why",
+      "ms": 3.252915999999999,
+      "dev": {
+        "n": 10,
+        "tp": 4,
+        "fp": 0,
+        "fn": 1,
+        "tn": 5,
+        "precision": 1,
+        "recall": 0.8,
+        "f1": 0.888888888888889,
+        "accuracy": 0.9
+      },
+      "test": {
+        "n": 10,
+        "tp": 4,
+        "fp": 1,
+        "fn": 1,
+        "tn": 4,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8000000000000002,
+        "accuracy": 0.8
+      },
+      "llm": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.7142857142857143,
+        "recall": 1,
+        "f1": 0.8333333333333333,
+        "accuracy": 0.8
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.5
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "ms": 15.905874999999995,
+      "dev": {
+        "n": 10,
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.7142857142857143,
+        "recall": 1,
+        "f1": 0.8333333333333333,
+        "accuracy": 0.8
+      },
+      "test": {
+        "n": 10,
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.7142857142857143,
+        "recall": 1,
+        "f1": 0.8333333333333333,
+        "accuracy": 0.8
+      },
+      "llm": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.7142857142857143,
+        "recall": 1,
+        "f1": 0.8333333333333333,
+        "accuracy": 0.8
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.7
+    },
+    {
+      "rule": "deep-modules",
+      "ms": 7.940375000000003,
+      "dev": {
+        "n": 10,
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "tn": 5,
+        "precision": 1,
+        "recall": 0.6,
+        "f1": 0.7499999999999999,
+        "accuracy": 0.8
+      },
+      "test": {
+        "n": 10,
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "tn": 5,
+        "precision": 1,
+        "recall": 0.6,
+        "f1": 0.7499999999999999,
+        "accuracy": 0.8
+      },
+      "llm": {
+        "n": 10,
+        "tp": 4,
+        "fp": 2,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.8,
+        "f1": 0.7272727272727272,
+        "accuracy": 0.7
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 4,
+        "fp": 2,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.8,
+        "f1": 0.7272727272727272,
+        "accuracy": 0.7
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.3
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "ms": 6.826207999999994,
+      "dev": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9
+      },
+      "test": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9
+      },
+      "llm": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.6
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "ms": 57.66516700000001,
+      "dev": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "test": {
+        "n": 10,
+        "tp": 4,
+        "fp": 1,
+        "fn": 1,
+        "tn": 4,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8000000000000002,
+        "accuracy": 0.8
+      },
+      "llm": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.7142857142857143,
+        "recall": 1,
+        "f1": 0.8333333333333333,
+        "accuracy": 0.8
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.5
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "ms": 50.30195800000001,
+      "dev": {
+        "n": 10,
+        "tp": 5,
+        "fp": 3,
+        "fn": 0,
+        "tn": 2,
+        "precision": 0.625,
+        "recall": 1,
+        "f1": 0.7692307692307693,
+        "accuracy": 0.7
+      },
+      "test": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9
+      },
+      "llm": {
+        "n": 10,
+        "tp": 5,
+        "fp": 3,
+        "fn": 0,
+        "tn": 2,
+        "precision": 0.625,
+        "recall": 1,
+        "f1": 0.7692307692307693,
+        "accuracy": 0.7
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 5,
+        "fp": 3,
+        "fn": 0,
+        "tn": 2,
+        "precision": 0.625,
+        "recall": 1,
+        "f1": 0.7692307692307693,
+        "accuracy": 0.7
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.6
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "ms": 55.510542000000015,
+      "dev": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "test": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "llm": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.5
+    },
+    {
+      "rule": "names-reveal-intent",
+      "ms": 52.94941699999998,
+      "dev": {
+        "n": 10,
+        "tp": 5,
+        "fp": 5,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666,
+        "accuracy": 0.5
+      },
+      "test": {
+        "n": 10,
+        "tp": 4,
+        "fp": 2,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.8,
+        "f1": 0.7272727272727272,
+        "accuracy": 0.7
+      },
+      "llm": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.7142857142857143,
+        "recall": 1,
+        "f1": 0.8333333333333333,
+        "accuracy": 0.8
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.6
+    },
+    {
+      "rule": "no-duplication",
+      "ms": 848.4382909999999,
+      "dev": {
+        "n": 10,
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "tn": 5,
+        "precision": 1,
+        "recall": 0.6,
+        "f1": 0.7499999999999999,
+        "accuracy": 0.8
+      },
+      "test": {
+        "n": 10,
+        "tp": 2,
+        "fp": 0,
+        "fn": 3,
+        "tn": 5,
+        "precision": 1,
+        "recall": 0.4,
+        "f1": 0.5714285714285715,
+        "accuracy": 0.7
+      },
+      "llm": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.2
+    },
+    {
+      "rule": "no-magic-values",
+      "ms": 41.71529099999998,
+      "dev": {
+        "n": 10,
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.7142857142857143,
+        "recall": 1,
+        "f1": 0.8333333333333333,
+        "accuracy": 0.8
+      },
+      "test": {
+        "n": 10,
+        "tp": 3,
+        "fp": 1,
+        "fn": 2,
+        "tn": 4,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6666666666666665,
+        "accuracy": 0.7
+      },
+      "llm": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.4
+    },
+    {
+      "rule": "no-speculative-generality",
+      "ms": 46.97204099999999,
+      "dev": {
+        "n": 10,
+        "tp": 4,
+        "fp": 0,
+        "fn": 1,
+        "tn": 5,
+        "precision": 1,
+        "recall": 0.8,
+        "f1": 0.888888888888889,
+        "accuracy": 0.9
+      },
+      "test": {
+        "n": 10,
+        "tp": 4,
+        "fp": 0,
+        "fn": 1,
+        "tn": 5,
+        "precision": 1,
+        "recall": 0.8,
+        "f1": 0.888888888888889,
+        "accuracy": 0.9
+      },
+      "llm": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.4
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "ms": 7.963875000000144,
+      "dev": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9
+      },
+      "test": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "llm": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091,
+        "accuracy": 0.9
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.5
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "ms": 47.93641699999989,
+      "dev": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "test": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "llm": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "hybrid": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "accuracy": 1
+      },
+      "llmFlips": 0,
+      "hybridSavedShare": 0.5
+    }
+  ],
+  "totals": {
+    "detDev": {
+      "n": 130,
+      "tp": 59,
+      "fp": 14,
+      "fn": 6,
+      "tn": 51,
+      "precision": 0.8082191780821918,
+      "recall": 0.9076923076923077,
+      "f1": 0.8550724637681159,
+      "accuracy": 0.8461538461538461
+    },
+    "detTest": {
+      "n": 130,
+      "tp": 54,
+      "fp": 9,
+      "fn": 11,
+      "tn": 56,
+      "precision": 0.8571428571428571,
+      "recall": 0.8307692307692308,
+      "f1": 0.84375,
+      "accuracy": 0.8461538461538461
+    },
+    "llmTest": {
+      "n": 130,
+      "tp": 64,
+      "fp": 9,
+      "fn": 1,
+      "tn": 56,
+      "precision": 0.8767123287671232,
+      "recall": 0.9846153846153847,
+      "f1": 0.927536231884058,
+      "accuracy": 0.9230769230769231
+    },
+    "hybridTest": {
+      "n": 130,
+      "tp": 64,
+      "fp": 17,
+      "fn": 1,
+      "tn": 48,
+      "precision": 0.7901234567901234,
+      "recall": 0.9846153846153847,
+      "f1": 0.8767123287671232,
+      "accuracy": 0.8615384615384616
+    }
+  },
+  "cases": [
+    {
+      "rule": "comments-say-why",
+      "file": "c01.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "regex",
+          "id": "commented-out-code",
+          "line": 12
+        },
+        {
+          "source": "regex",
+          "id": "narrating-comment",
+          "line": 2
+        },
+        {
+          "source": "regex",
+          "id": "narrating-comment",
+          "line": 4
+        },
+        {
+          "source": "regex",
+          "id": "narrating-comment",
+          "line": 6
+        },
+        {
+          "source": "regex",
+          "id": "narrating-comment",
+          "line": 8
+        },
+        {
+          "source": "regex",
+          "id": "narrating-comment",
+          "line": 12
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c02.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "regex",
+          "id": "commented-out-code",
+          "line": 3
+        },
+        {
+          "source": "regex",
+          "id": "commented-out-code",
+          "line": 4
+        },
+        {
+          "source": "regex",
+          "id": "commented-out-code",
+          "line": 6
+        },
+        {
+          "source": "regex",
+          "id": "commented-out-statement",
+          "line": 3
+        },
+        {
+          "source": "regex",
+          "id": "commented-out-statement",
+          "line": 4
+        },
+        {
+          "source": "regex",
+          "id": "commented-out-statement",
+          "line": 6
+        },
+        {
+          "source": "regex",
+          "id": "narrating-comment",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c03.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "regex",
+          "id": "history-comment",
+          "line": 3
+        },
+        {
+          "source": "regex",
+          "id": "history-comment",
+          "line": 4
+        },
+        {
+          "source": "regex",
+          "id": "history-comment",
+          "line": 5
+        },
+        {
+          "source": "regex",
+          "id": "history-comment",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c04.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c05.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "regex",
+          "id": "restating-doc",
+          "line": 6
+        },
+        {
+          "source": "regex",
+          "id": "restating-doc",
+          "line": 7
+        },
+        {
+          "source": "regex",
+          "id": "restating-doc",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c06.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "regex",
+          "id": "banner-comment",
+          "line": 1
+        },
+        {
+          "source": "regex",
+          "id": "banner-comment",
+          "line": 2
+        },
+        {
+          "source": "regex",
+          "id": "banner-comment",
+          "line": 3
+        },
+        {
+          "source": "regex",
+          "id": "banner-comment",
+          "line": 15
+        },
+        {
+          "source": "regex",
+          "id": "banner-comment",
+          "line": 16
+        },
+        {
+          "source": "regex",
+          "id": "banner-comment",
+          "line": 17
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c07.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "regex",
+          "id": "commented-out-code",
+          "line": 5
+        },
+        {
+          "source": "regex",
+          "id": "commented-out-code",
+          "line": 10
+        },
+        {
+          "source": "regex",
+          "id": "commented-out-code",
+          "line": 11
+        },
+        {
+          "source": "regex",
+          "id": "commented-out-statement",
+          "line": 10
+        },
+        {
+          "source": "regex",
+          "id": "commented-out-statement",
+          "line": 11
+        },
+        {
+          "source": "regex",
+          "id": "narrating-comment",
+          "line": 11
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c08.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c09.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "regex",
+          "id": "narrating-comment",
+          "line": 2
+        },
+        {
+          "source": "regex",
+          "id": "narrating-comment",
+          "line": 4
+        },
+        {
+          "source": "regex",
+          "id": "narrating-comment",
+          "line": 6
+        },
+        {
+          "source": "regex",
+          "id": "narrating-comment",
+          "line": 8
+        },
+        {
+          "source": "regex",
+          "id": "narrating-comment",
+          "line": 10
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c10.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "regex",
+          "id": "history-comment",
+          "line": 1
+        },
+        {
+          "source": "regex",
+          "id": "history-comment",
+          "line": 2
+        },
+        {
+          "source": "regex",
+          "id": "history-comment",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c11.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c12.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "regex",
+          "id": "commented-out-statement",
+          "line": 2
+        }
+      ],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c13.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c14.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c15.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c16.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c17.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c18.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c19.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "comments-say-why",
+      "file": "c20.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c01.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "override-throws-or-empty",
+          "line": 14
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c02.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "override-throws-or-empty",
+          "line": 8
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c03.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "extends-for-reuse",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c04.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "override-throws-or-empty",
+          "line": 2
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c05.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "extends-collection",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c06.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "override-throws-or-empty",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c07.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "extends-for-reuse",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c08.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "override-throws-or-empty",
+          "line": 2
+        },
+        {
+          "source": "ast-grep",
+          "id": "override-throws-or-empty",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c09.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "override-throws-or-empty",
+          "line": 8
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c10.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "extends-for-reuse",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c11.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "override-throws-or-empty",
+          "line": 4
+        }
+      ],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c12.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c13.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "override-throws-or-empty",
+          "line": 4
+        },
+        {
+          "source": "ast-grep",
+          "id": "override-throws-or-empty",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c14.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "override-throws-or-empty",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c15.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c16.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c17.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c18.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "override-throws-or-empty",
+          "line": 6
+        }
+      ],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c19.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "composition-over-inheritance",
+      "file": "c20.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c01.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c02.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "returns-internal-collection",
+          "line": 10
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c03.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "pass-through-method",
+          "line": 6
+        },
+        {
+          "source": "ast-grep",
+          "id": "pass-through-method",
+          "line": 10
+        },
+        {
+          "source": "ast-grep",
+          "id": "pass-through-method",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c04.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c05.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c06.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "hidden-call-order",
+          "line": 14
+        },
+        {
+          "source": "ast-grep",
+          "id": "hidden-call-order",
+          "line": 14
+        },
+        {
+          "source": "ast-grep",
+          "id": "hidden-call-order",
+          "line": 18
+        },
+        {
+          "source": "ast-grep",
+          "id": "hidden-call-order",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c07.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "exported-mutable-state",
+          "line": 1
+        },
+        {
+          "source": "ast-grep",
+          "id": "exported-mutable-state",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c08.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "forwarding-wrapper",
+          "line": 3
+        },
+        {
+          "source": "ast-grep",
+          "id": "forwarding-wrapper",
+          "line": 7
+        },
+        {
+          "source": "ast-grep",
+          "id": "forwarding-wrapper",
+          "line": 11
+        },
+        {
+          "source": "ast-grep",
+          "id": "forwarding-wrapper",
+          "line": 15
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c09.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c10.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "returns-internal-collection",
+          "line": 12
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c11.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c12.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c13.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c14.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c15.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c16.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c17.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c18.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c19.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "deep-modules",
+      "file": "c20.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c01.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "ambient-dependency",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c02.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "ambient-dependency",
+          "line": 3
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c03.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "ambient-dependency",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c04.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "ambient-dependency",
+          "line": 8
+        },
+        {
+          "source": "ast-grep",
+          "id": "constructs-concrete-dependency",
+          "line": 8
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c05.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "ambient-dependency",
+          "line": 4
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c06.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "imports-global-connection",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c07.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "ambient-dependency",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c08.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "constructs-concrete-dependency",
+          "line": 5
+        },
+        {
+          "source": "ast-grep",
+          "id": "constructs-concrete-dependency",
+          "line": 6
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c09.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "ambient-dependency",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c10.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "ambient-dependency",
+          "line": 5
+        },
+        {
+          "source": "ast-grep",
+          "id": "ambient-dependency",
+          "line": 8
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c11.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c12.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "ambient-dependency",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c13.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "ambient-dependency",
+          "line": 4
+        }
+      ],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c14.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c15.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c16.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c17.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c18.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c19.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "dependencies-are-injected",
+      "file": "c20.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c01.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-empty)",
+          "line": 6
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c02.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "catch-only-logs",
+          "line": 5
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c03.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "catch-returns-placeholder",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c04.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "returns-minus-one",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c05.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "catch-returns-placeholder",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c06.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "throw-caught-locally",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c07.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "vague-error-message",
+          "line": 3
+        },
+        {
+          "source": "ast-grep",
+          "id": "vague-error-message",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c08.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "empty-catch-callback",
+          "line": 2
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c09.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "catch-returns-placeholder",
+          "line": 7
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c10.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c11.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c12.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c13.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "catch-only-logs",
+          "line": 6
+        },
+        {
+          "source": "ast-grep",
+          "id": "throw-caught-locally",
+          "line": 4
+        }
+      ],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c14.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c15.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c16.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c17.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c18.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c19.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "errors-are-handled-not-hidden",
+      "file": "c20.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c01.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "computes-and-prints",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c02.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "boolean-flag-parameter",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c03.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(max-statements)",
+          "line": 1
+        },
+        {
+          "source": "ast-grep",
+          "id": "comment-sections",
+          "line": 2
+        },
+        {
+          "source": "ast-grep",
+          "id": "comment-sections",
+          "line": 10
+        },
+        {
+          "source": "ast-grep",
+          "id": "comment-sections",
+          "line": 15
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-with-side-effects",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c04.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(max-params)",
+          "line": 1
+        },
+        {
+          "source": "ast-grep",
+          "id": "computes-and-prints",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c05.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(max-statements)",
+          "line": 1
+        },
+        {
+          "source": "ast-grep",
+          "id": "computes-and-prints",
+          "line": 1
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-with-side-effects",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c06.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "predicate-with-side-effects",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c07.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "computes-and-prints",
+          "line": 1
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-with-side-effects",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c08.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(max-statements)",
+          "line": 3
+        },
+        {
+          "source": "ast-grep",
+          "id": "computes-and-prints",
+          "line": 3
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c09.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "computes-and-prints",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c10.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "predicate-with-side-effects",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c11.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "computes-and-prints",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c12.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "predicate-with-side-effects",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c13.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c14.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c15.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c16.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(max-statements)",
+          "line": 1
+        },
+        {
+          "source": "ast-grep",
+          "id": "computes-and-prints",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c17.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c18.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c19.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "predicate-with-side-effects",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "rule": "functions-do-one-thing",
+      "file": "c20.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c01.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(max-depth)",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c02.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-else-return)",
+          "line": 4
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-else-return)",
+          "line": 8
+        },
+        {
+          "source": "ast-grep",
+          "id": "main-path-in-if",
+          "line": 2
+        },
+        {
+          "source": "ast-grep",
+          "id": "main-path-in-if",
+          "line": 3
+        },
+        {
+          "source": "ast-grep",
+          "id": "main-path-in-if",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c03.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "compound-condition",
+          "line": 2
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c04.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(max-depth)",
+          "line": 7
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(max-depth)",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c05.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-else-return)",
+          "line": 14
+        },
+        {
+          "source": "ast-grep",
+          "id": "main-path-in-if",
+          "line": 2
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c06.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "compound-condition",
+          "line": 2
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c07.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(max-nested-callbacks)",
+          "line": 7
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c08.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(max-depth)",
+          "line": 7
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(max-depth)",
+          "line": 8
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c09.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(max-depth)",
+          "line": 10
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(max-depth)",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c10.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "compound-condition",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c11.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c12.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c13.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c14.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c15.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c16.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c17.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c18.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c19.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "guard-clauses-over-nesting",
+      "file": "c20.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c01.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 1
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 1
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 2
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 3
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 3
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 4
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 4
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 4
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 5
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 5
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 7
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c02.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 1
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 1
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 1
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 2
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 3
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 4
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 5
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 8
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c03.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 3
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 9
+        },
+        {
+          "source": "ast-grep",
+          "id": "vague-class-name",
+          "line": 1
+        },
+        {
+          "source": "ast-grep",
+          "id": "vague-class-name",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c04.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "boolean-not-a-question",
+          "line": 2
+        },
+        {
+          "source": "ast-grep",
+          "id": "boolean-not-a-question",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c05.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 9
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 8
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c06.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "type-in-name",
+          "line": 1
+        },
+        {
+          "source": "ast-grep",
+          "id": "type-in-name",
+          "line": 1
+        },
+        {
+          "source": "ast-grep",
+          "id": "type-in-name",
+          "line": 2
+        },
+        {
+          "source": "ast-grep",
+          "id": "type-in-name",
+          "line": 2
+        },
+        {
+          "source": "ast-grep",
+          "id": "type-in-name",
+          "line": 3
+        },
+        {
+          "source": "ast-grep",
+          "id": "type-in-name",
+          "line": 3
+        },
+        {
+          "source": "ast-grep",
+          "id": "type-in-name",
+          "line": 4
+        },
+        {
+          "source": "ast-grep",
+          "id": "type-in-name",
+          "line": 4
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c07.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c08.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 1
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 5
+        },
+        {
+          "source": "ast-grep",
+          "id": "getter-mutates",
+          "line": 5
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c09.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c10.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 1
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 1
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 1
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 2
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 2
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 3
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 3
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 3
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-denylist)",
+          "line": 4
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c11.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c12.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c13.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 2
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 2
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c14.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 1
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 5
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c15.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c16.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 7
+        }
+      ],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c17.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 3
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 3
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(id-length)",
+          "line": 7
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 3
+        },
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c18.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c19.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "predicate-returns-non-boolean",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "names-reveal-intent",
+      "file": "c20.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c01.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "jscpd",
+          "id": "clone",
+          "line": 8
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c02.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "jscpd",
+          "id": "clone",
+          "line": 9
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c03.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c04.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "jscpd",
+          "id": "clone",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c05.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c06.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c07.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c08.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c09.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "jscpd",
+          "id": "clone",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c10.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "jscpd",
+          "id": "clone",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c11.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c12.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c13.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c14.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c15.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c16.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c17.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c18.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c19.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-duplication",
+      "file": "c20.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c01.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c02.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 2
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 4
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c03.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "inline-url",
+          "line": 2
+        },
+        {
+          "source": "ast-grep",
+          "id": "inline-url",
+          "line": 9
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c04.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 3
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c05.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c06.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c07.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 2
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 2
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 3
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 3
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c08.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 2
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 2
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c09.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 2
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c10.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 4
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 4
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c11.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 1
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 1
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c12.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c13.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c14.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c15.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 2
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-magic-numbers)",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c16.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c17.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c18.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c19.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-magic-values",
+      "file": "c20.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c01.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-unused-vars)",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c02.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "single-implementation-interface",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c03.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c04.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-unreachable)",
+          "line": 6
+        },
+        {
+          "source": "oxlint",
+          "id": "eslint(no-unreachable)",
+          "line": 7
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c05.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c06.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "abstract-factory",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c07.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "eslint(no-unused-vars)",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c08.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "dead-flag",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c09.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "single-literal-union",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c10.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "abstract-factory",
+          "line": 1
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c11.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c12.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c13.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c14.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c15.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c16.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c17.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c18.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c19.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "no-speculative-generality",
+      "file": "c20.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c01.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "fetch-without-signal",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c02.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "infinite-retry",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c03.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "resource-without-finally",
+          "line": 4
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c04.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "subprocess-without-timeout",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c05.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "resource-without-finally",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c06.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "retry-without-backoff",
+          "line": 2
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c07.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "http-client-without-timeout",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c08.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "resource-without-finally",
+          "line": 2
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c09.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "unguarded-pipe",
+          "line": 5
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c10.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "recursive-retry",
+          "line": 5
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c11.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c12.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c13.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c14.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c15.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c16.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c17.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "resource-without-finally",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c18.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c19.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "outbound-calls-are-bounded",
+      "file": "c20.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c01.test.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "test-name-is-identifier",
+          "line": 5
+        },
+        {
+          "source": "ast-grep",
+          "id": "test-name-is-identifier",
+          "line": 9
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c02.test.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "jest(max-expects)",
+          "line": 12
+        },
+        {
+          "source": "oxlint",
+          "id": "jest(max-expects)",
+          "line": 14
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c03.test.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "spies-on-internals",
+          "line": 6
+        },
+        {
+          "source": "ast-grep",
+          "id": "spies-on-internals",
+          "line": 7
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c04.test.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "vitest(no-conditional-in-test)",
+          "line": 6
+        },
+        {
+          "source": "oxlint",
+          "id": "vitest(no-conditional-in-test)",
+          "line": 6
+        },
+        {
+          "source": "oxlint",
+          "id": "vitest(no-conditional-in-test)",
+          "line": 6
+        },
+        {
+          "source": "oxlint",
+          "id": "jest(no-conditional-expect)",
+          "line": 7
+        },
+        {
+          "source": "oxlint",
+          "id": "jest(no-conditional-expect)",
+          "line": 9
+        },
+        {
+          "source": "ast-grep",
+          "id": "loop-in-test",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c05.test.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "real-clock-in-test",
+          "line": 9
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c06.test.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "real-clock-in-test",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c07.test.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "shared-module-state",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c08.test.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "real-url-in-test",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c09.test.ts",
+      "label": "fail",
+      "split": "dev",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "ast-grep",
+          "id": "test-name-is-identifier",
+          "line": 4
+        },
+        {
+          "source": "ast-grep",
+          "id": "test-name-is-identifier",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c10.test.ts",
+      "label": "fail",
+      "split": "test",
+      "det": "fail",
+      "findings": [
+        {
+          "source": "oxlint",
+          "id": "vitest(no-conditional-in-test)",
+          "line": 6
+        },
+        {
+          "source": "oxlint",
+          "id": "jest(no-conditional-expect)",
+          "line": 7
+        },
+        {
+          "source": "oxlint",
+          "id": "jest(no-conditional-expect)",
+          "line": 9
+        }
+      ],
+      "llm": [
+        "fail"
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c11.test.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c12.test.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c13.test.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c14.test.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c15.test.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c16.test.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c17.test.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c18.test.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c19.test.ts",
+      "label": "pass",
+      "split": "test",
+      "det": "pass",
+      "findings": [],
+      "llm": [
+        "pass"
+      ]
+    },
+    {
+      "rule": "tests-describe-behavior",
+      "file": "c20.test.ts",
+      "label": "pass",
+      "split": "dev",
+      "det": "pass",
+      "findings": []
+    }
+  ]
+}

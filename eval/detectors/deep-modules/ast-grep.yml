@@ -1,0 +1,65 @@
+id: returns-internal-collection
+rule:
+  kind: method_definition
+  has: { field: body, has: { pattern: return this.$F, nthChild: 1 }, not: { has: { nthChild: 2 } } }
+  inside:
+    kind: class_body
+    has:
+      kind: public_field_definition
+      all:
+        - has: { field: name, pattern: $F }
+        - has: { any: [{ kind: new_expression }, { kind: array }] }
+---
+id: pass-through-method
+rule:
+  kind: method_definition
+  all:
+    - has: { field: name, pattern: $M }
+    - has: { field: body, has: { pattern: return this.$D.$M($$$) }, not: { has: { nthChild: 2 } } }
+---
+id: exported-mutable-state
+rule: { pattern: export let $X = $Y }
+---
+id: shallow-setter
+rule:
+  kind: method_definition
+  all:
+    - has: { field: name, regex: "^set[A-Z]" }
+    - has: { field: body, has: { pattern: this.$F = $V }, not: { has: { nthChild: 2 } } }
+---
+id: forwarding-wrapper
+rule:
+  kind: function_declaration
+  has: { field: body, has: { pattern: return $N.$G($$$) }, not: { has: { nthChild: 2 } } }
+  inside:
+    kind: export_statement
+    inside:
+      kind: program
+      has:
+        {
+          kind: import_statement,
+          has: { kind: namespace_import, has: { pattern: $N }, stopBy: end },
+        }
+---
+id: hidden-call-order
+rule:
+  kind: non_null_expression
+  has: { pattern: this.$F }
+---
+id: leaks-package-type
+rule:
+  kind: type_identifier
+  pattern: $T
+  inside:
+    stopBy: end
+    any: [{ kind: formal_parameters }, { kind: type_annotation }]
+    inside:
+      stopBy: end
+      kind: export_statement
+      inside:
+        kind: program
+        has:
+          kind: import_statement
+          all:
+            - has: { kind: import_specifier, has: { pattern: $T }, stopBy: end }
+            - has: { field: source, regex: '^["''][^.]' }

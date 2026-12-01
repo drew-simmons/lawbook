@@ -1,0 +1,20 @@
+c01.ts	fail	fetch with no timeout
+c02.ts	fail	retries forever
+c03.ts	fail	file handle leaks when read throws
+c04.ts	fail	subprocess with no timeout
+c05.ts	fail	connection not released or rolled back on error
+c06.ts	fail	retries without backoff
+c07.ts	fail	HTTP client with no timeout
+c08.ts	fail	lock not released when the rebuild throws
+c09.ts	fail	streams piped with no error handling or cleanup
+c10.ts	fail	unbounded recursive retry
+c11.ts	pass	fetch with a timeout and a failure outcome
+c12.ts	pass	handle closed in finally
+c13.ts	pass	no outbound calls
+c14.ts	pass	bounded retries with backoff and timeouts
+c15.ts	pass	subprocess with a timeout
+c16.ts	pass	rollback on error, release in finally
+c17.ts	pass	await using closes the handle on every path
+c18.ts	pass	HTTP client configured with a timeout
+c19.ts	pass	pipeline cleans up and has a timeout
+c20.ts	pass	readFile manages its own handle; nothing to release

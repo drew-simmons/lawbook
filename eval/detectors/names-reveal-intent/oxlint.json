@@ -1,0 +1,26 @@
+{
+  "categories": { "correctness": "off" },
+  "plugins": [],
+  "rules": {
+    "id-denylist": [
+      "error",
+      "data",
+      "info",
+      "item",
+      "temp",
+      "tmp",
+      "obj",
+      "result",
+      "stuff",
+      "foo",
+      "bar",
+      "handle",
+      "process",
+      "doIt"
+    ],
+    "id-length": [
+      "error",
+      { "min": 2, "exceptions": ["i", "j", "k", "x", "y", "a", "b", "_"], "properties": "never" }
+    ]
+  }
+}

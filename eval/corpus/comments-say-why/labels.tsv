@@ -1,0 +1,20 @@
+c01.ts	fail	every comment restates the next line
+c02.ts	fail	commented-out code left in
+c03.ts	fail	author, date, and change-history header
+c04.ts	fail	comment says seconds, code returns milliseconds; second doc contradicts isStale
+c05.ts	fail	doc comments repeat the names and add nothing
+c06.ts	fail	banner comments and comments that restate the function name
+c07.ts	fail	commented-out code inside a chain and below
+c08.ts	fail	comment contradicts the attempt count and the backoff
+c09.ts	fail	step-by-step narration of plain code
+c10.ts	fail	change-history comments belong in version control
+c11.ts	pass	no comments and needs none
+c12.ts	pass	explains a browser workaround and links the bug
+c13.ts	pass	public doc states the promise and when it throws
+c14.ts	pass	states a non-obvious invariant
+c15.ts	pass	explains what the regex leaves out and why
+c16.ts	pass	explains why the order matters
+c17.ts	pass	no comments and needs none
+c18.ts	pass	field docs carry units and edge cases
+c19.ts	pass	cites the protocol limit
+c20.ts	pass	directive with a reason the code cannot give

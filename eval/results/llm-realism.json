@@ -1,0 +1,860 @@
+{
+  "results": [
+    {
+      "id": "names-reveal-intent",
+      "kind": "standard",
+      "level": "error",
+      "description": "Every name says what the thing is or does",
+      "status": "fail",
+      "findings": [
+        {
+          "path": "src/baseline.ts",
+          "message": "The standard names `result` as a banned vague placeholder, yet src/baseline.ts uses it as a variable for a RuleResult throughout, e.g. `for (const result of report.results)` and `function withoutBaselined(result: RuleResult, ...)`. The rest of the naming is precise (`keyOf`, `tally`, `remaining`, `withoutBaselined`), so this is the main violation.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          }
+        },
+        {
+          "path": "src/candidates.ts",
+          "message": "In src/candidates.ts line 73, `const changed = await changedLinesFor(options);` holds a ChangeMap, but `changed` is also the boolean option name `changed?: boolean` on line 13, so one word names two concepts. The boolean flags `changed` and `changedLines` (lines 13, 17) also do not read as questions, and `changedLines` names a boolean option, an imported git function, and a Selection field.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.12
+          }
+        },
+        {
+          "path": "src/check.ts",
+          "message": "In src/check.ts, `const on = options.cache !== false && llm.cache;` names a boolean that does not read as a question, which the standard requires. Also, `judges` names the provider factories in `CheckOptions` (`judges: Judges`) but the per-rule Judge instances in `judgesFor`, so one word covers two concepts.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          }
+        },
+        {
+          "path": "src/cli.ts",
+          "message": "Boolean names do not read as questions: `llm: boolean;` (line 49 of CheckFlags) and the same pattern in `cache`, `changed`, `explain`, `dryRun`, `changedLines`, and `updateBaseline` are nouns or verbs, not \"is/has/should\" forms. Names like `shown` and `file` (used for both config and baseline paths) are also vaguer than the standard wants, though the other names are acceptable.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.15
+          }
+        },
+        {
+          "path": "src/config.ts",
+          "message": "Most names are clear, but booleans break the rule: `const same = provider === top.provider;` in mergeLlm does not read as a question, and `cache: z.boolean()` and `gitignore: z.boolean()` in the config schemas are noun-like. Vague names `text`, `base`, and `selection` add further misses.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          }
+        },
+        {
+          "path": "src/files.ts",
+          "message": "No placeholder names appear, but the file uses two words for one concept: the `FileSelection` interface names the globs it leaves out `exclude`, while `selectFiles` and `matchPaths` call the same thing `ignore`. The boolean `const outside` in `underRoot` also reads as an adjective rather than a question.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.3
+          }
+        },
+        {
+          "path": "src/git.ts",
+          "message": "The same concept has two names. `changedFiles` and `mergeBase` call the revision `ref`, but `changedLines` uses `since` (line 104: `since?: string,`). Booleans also fail the question test: `changed: boolean` in `changedLines` and `tree: boolean` in `hunkPatch` do not read as questions, and `tree` and `changed` name the same working-tree switch.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          }
+        },
+        {
+          "path": "src/github.ts",
+          "message": "The standard lists `result` as a vague placeholder, yet src/github.ts uses it as the name for every RuleResult, for example `function command(result: RuleResult)` on line 28 and `report.results.flatMap((result) =>` in formatGithub. The other names (escapeData, escapeProperty, findingLine, pairs) say what they hold or do, but `command` returns a severity level rather than a command.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.25
+          }
+        },
+        {
+          "path": "src/gitlab.ts",
+          "message": "In src/gitlab.ts the parameter `result` is used as a name for a RuleResult in `fingerprint(result: RuleResult, ...)`, `issueOf(result, ...)`, and `report.results.flatMap((result) => ...)`, and `result` is on the standard's list of vague placeholders. `meta` in `issueOf(..., meta: ReportMeta)` is also generic. Other names (`fingerprint`, `issueOf`, `SEVERITY`, `finding`, `issues`) say what they hold or do.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          }
+        },
+        {
+          "path": "src/judge/judge.ts",
+          "message": "Most names are specific (decisionOf, parseAnswer, NO_USAGE), but several fall short. In src/judge/judge.ts line 39, `const decision = decisionSchema.safeParse(...)` holds a parse result, not a decision, and parseAnswer's `const answer = answerSchema.safeParse(value)` has the same mismatch. The parameter `value` is vague, `decisionOf` calls its label `path` while parseAnswer passes `label`, and the type `Answered` does not say what it is.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.35
+          }
+        },
+        {
+          "path": "src/plan.ts",
+          "message": "The boolean options fail the rule that a boolean reads as a question: `llm?: boolean` and `changed?: boolean` in PlanOptions are bare nouns, and `changedLines` is ambiguous, passed as `isChanged(ctx.changedLines, file)`. Most other names are specific, though `requestsOf` and `requestsFor` name the same concept in near-identical ways.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.25
+          }
+        },
+        {
+          "path": "src/pool.ts",
+          "message": "In src/pool.ts, `item` in `for (const [index, item] of queue)` is a generic placeholder the standard names, and it is not an exempt lambda parameter. `results` is a vague name for the mapped output, and `queue` misdescribes an iterator from `items.entries()`. The rest of the names (`mapLimit`, `fn`, `limit`, `worker`) are acceptable.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.3
+          }
+        },
+        {
+          "path": "src/report.ts",
+          "message": "The vague placeholder `result` is used as a parameter throughout, e.g. `function passedProbability(result: RuleResult, path?: string)` on line 49, and `resultLines(result)` and `reasonLines(result)`. Also `files` in `reasonLines` holds formatted lines, not files, and `wrong` in `fixtureLines` names the same concept as `misclassifiedLine`.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.1
+          }
+        },
+        {
+          "path": "src/result.ts",
+          "message": "Most names are specific, but `result` is used as a parameter and callback name throughout, e.g. `restatus(result: RuleResult, ...)` and `summarize`'s `(total, result) =>`, and the standard lists `result` as a banned placeholder. `addTotals(a: UsageTotals, b: UsageTotals)` uses bare `a` and `b` for non-loop, non-lambda parameters. `base` and `skip` vs `skipped` also blur the naming.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.3
+          }
+        },
+        {
+          "path": "src/rules/llm.ts",
+          "message": "In src/rules/llm.ts, judgedResult has \"const result = withSkipped(shaped, skipped);\", and \"result\" is a vague placeholder the standard names. Other weak names include \"shaped\", \"all\", \"Ask\", the function \"at()\", and Halt.stopped, which is a state adjective rather than a question.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.12
+          }
+        },
+        {
+          "path": "src/sarif.ts",
+          "message": "The same `RuleResult` type is named `rule` in `resultOf(rule: RuleResult, ...)` but `result` in `ruleOf(result: RuleResult)`, which breaks the one-word-per-concept rule, and `result` is on the banned-placeholder list. The helper names `region` and `locations` also return wrapper objects (`{ region: ... }`, `{ locations: ... }`) rather than what the name says.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.3
+          }
+        },
+        {
+          "path": "src/suppress.ts",
+          "message": "In src/suppress.ts, `const set = lines.get(line) ?? new Set<string>();` repeats its type name, and `found` and `marks` are vague stand-ins for \"rule ids\" and \"suppressions\". The boolean functions `suppressed` and `lineSuppressed` do not read as questions, and the file uses both \"marks\" and \"suppressions\" for the same concept.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.3
+          }
+        }
+      ],
+      "decisions": {
+        "src/baseline.ts": {
+          "type": "noul",
+          "noul": 0.2
+        },
+        "src/bin.ts": {
+          "type": "noul",
+          "noul": 0.88
+        },
+        "src/budget.ts": {
+          "type": "noul",
+          "noul": 0.82
+        },
+        "src/candidates.ts": {
+          "type": "noul",
+          "noul": 0.12
+        },
+        "src/check.ts": {
+          "type": "noul",
+          "noul": 0.2
+        },
+        "src/cli.ts": {
+          "type": "noul",
+          "noul": 0.15
+        },
+        "src/config.ts": {
+          "type": "noul",
+          "noul": 0.2
+        },
+        "src/errors.ts": {
+          "type": "noul",
+          "noul": 0.7
+        },
+        "src/files.ts": {
+          "type": "noul",
+          "noul": 0.3
+        },
+        "src/fixtures.ts": {
+          "type": "noul",
+          "noul": 0.72
+        },
+        "src/formats.ts": {
+          "type": "noul",
+          "noul": 0.9
+        },
+        "src/git.ts": {
+          "type": "noul",
+          "noul": 0.2
+        },
+        "src/github.ts": {
+          "type": "noul",
+          "noul": 0.25
+        },
+        "src/gitlab.ts": {
+          "type": "noul",
+          "noul": 0.2
+        },
+        "src/index.ts": {
+          "type": "noul",
+          "noul": 0.8
+        },
+        "src/init.ts": {
+          "type": "noul",
+          "noul": 0.72
+        },
+        "src/judge/cache.ts": {
+          "type": "noul",
+          "noul": 0.8
+        },
+        "src/judge/claude-code.ts": {
+          "type": "noul",
+          "noul": 0.88
+        },
+        "src/judge/cli.ts": {
+          "type": "noul",
+          "noul": 0.8
+        },
+        "src/judge/codex.ts": {
+          "type": "noul",
+          "noul": 0.82
+        },
+        "src/judge/index.ts": {
+          "type": "noul",
+          "noul": 0.88
+        },
+        "src/judge/judge.ts": {
+          "type": "noul",
+          "noul": 0.35
+        },
+        "src/judge/kiro.ts": {
+          "type": "noul",
+          "noul": 0.62
+        },
+        "src/judge/prompt.ts": {
+          "type": "noul",
+          "noul": 0.7
+        },
+        "src/lines.ts": {
+          "type": "noul",
+          "noul": 0.75
+        },
+        "src/plan.ts": {
+          "type": "noul",
+          "noul": 0.25
+        },
+        "src/pool.ts": {
+          "type": "noul",
+          "noul": 0.3
+        },
+        "src/report.ts": {
+          "type": "noul",
+          "noul": 0.1
+        },
+        "src/result.ts": {
+          "type": "noul",
+          "noul": 0.3
+        },
+        "src/rules/deterministic.ts": {
+          "type": "noul",
+          "noul": 0.6
+        },
+        "src/rules/llm.ts": {
+          "type": "noul",
+          "noul": 0.12
+        },
+        "src/sarif.ts": {
+          "type": "noul",
+          "noul": 0.3
+        },
+        "src/schema.ts": {
+          "type": "noul",
+          "noul": 0.8
+        },
+        "src/suppress.ts": {
+          "type": "noul",
+          "noul": 0.3
+        }
+      },
+      "usage": {
+        "inputTokens": 78,
+        "outputTokens": 40812,
+        "cacheReadInputTokens": 77298,
+        "cacheCreationInputTokens": 148346,
+        "requests": 34,
+        "cached": 0
+      }
+    },
+    {
+      "id": "functions-do-one-thing",
+      "kind": "standard",
+      "level": "error",
+      "description": "Every function does one thing at one level of abstraction",
+      "status": "fail",
+      "findings": [
+        {
+          "path": "src/baseline.ts",
+          "message": "Most functions are small and take at most three parameters with no boolean flags, but `tally` (line 46) nests two loops and does key lookup, merge, and count update in one body, and `consume` (line 80) computes a key, reads the map, and mutates it. `readBaseline` also mixes file I/O with parsing, and `withoutBaselined` mixes filtering, counting, and restatus. Those could be split into named steps, so the standard is probably not fully met.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.35
+          }
+        },
+        {
+          "path": "src/candidates.ts",
+          "message": "`selectionFor` gathers the git listing, the named, working-tree, and committed selections, the changed-lines map, and the union/fallback logic, then assembles the return object, so it does several steps at once. `changedLinesFor` and `workingTreeFiles` also branch on the boolean `changed`/`changedLines` fields of `CandidateSource`, which is a boolean flag selecting behavior.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.12
+          }
+        },
+        {
+          "path": "src/check.ts",
+          "message": "Several functions in src/check.ts do more than one thing or switch on a boolean. `judgesFor` skips work on `options.llm === false`, and `withCache` picks behavior from `options.cache !== false`, so they branch on boolean flags. `filterOnly` validates ids and then filters, and `check` builds the context and then runs the rules. Only the `check` orchestration could count as an exempt entry point, and it still builds context inline.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          }
+        },
+        {
+          "path": "src/cli.ts",
+          "message": "`runCheck` (around line 60) loads config, builds options, branches on `flags.dryRun === true`, enforces the budget, runs the check, applies the baseline, formats, and writes output, which is more than one thing. `withBaseline` (around line 212) takes a `flags` object and branches on `flags.updateBaseline === true` to choose between building and reading the baseline, and it mixes file writes with computing the result, so it selects between behaviors with a boolean and mixes I/O with computation.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.1
+          }
+        },
+        {
+          "path": "src/config.ts",
+          "message": "Most functions are small and take at most three parameters with no boolean flags, but several do more than one thing. `resolveConfig` pulls in extends, checks duplicate ids, validates each rule's llm, and builds the return value. `loadRules` reads the file, checks for cycles, and recurses. `resolveExtend` picks between path and package resolution inside one body with `if (isPathLike(entry))`.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.35
+          }
+        },
+        {
+          "path": "src/files.ts",
+          "message": "Several functions mix input/output with computation, which the standard forbids. In readSourceFile (line 60-61), `await readFile(...)` is followed by the binary check and UTF-8 decoding. matchPaths and selectFiles also combine glob I/O with filtering, merging, and sorting. withoutEmpty and existingLiterals combine stat or access calls with filtering. The file does not meet the standard.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.05
+          }
+        },
+        {
+          "path": "src/fixtures.ts",
+          "message": "Most functions in src/fixtures.ts do one named thing, but testFixtures mixes rule selection, judge lookup, a loop that skips rules with no judge, and summarizing: `for (const rule of rules) { const judge = judges.get(rule.id); if (judge !== undefined) { tested.push(...) } }`. That loop could be a named step, and testRule and judgeFixture take four parameters each, which is at the edge of \"few\". No boolean flags or blank-line sections appear.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.4
+          }
+        },
+        {
+          "path": "src/git.ts",
+          "message": "The standard bans boolean flags that select between two behaviors, and src/git.ts breaks it twice: `changedLines(root, changed: boolean, since?)` branches on `changed` to add untracked files, and `hunkPatch(root, base, tree: boolean)` picks its diff target with `const to = tree ? [] : [\"HEAD\"];`. The `changedLines` body also runs several steps (prefix, base, hunks, untracked loop) in one function.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          }
+        },
+        {
+          "path": "src/judge/cache.ts",
+          "message": "In src/judge/cache.ts, `cachedJudge`'s `judge` method mixes cache reads and writes (`readEntry`, `writeEntry`) with calling `inner.judge`, and branches on a hit, which could be split into named lookup and store steps. `writeEntry` also mixes file I/O with building a user-facing error message (\"pass --no-cache or --cache-dir\"). `cacheKey` and `readEntry` look fine.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          }
+        },
+        {
+          "path": "src/judge/cli.ts",
+          "message": "In `defaultExec`, the stdin error handler and `stdin?.end(input)` are a separate step from the spawn and could be a named function. `translateExecError` has three steps in one body: rethrow non-exec errors, map `ENOENT`, and map exit codes. Other functions (`lastLine`, `execFailure`, `inScratchDir`) do one thing and take few parameters with no boolean flags.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.3
+          }
+        },
+        {
+          "path": "src/judge/codex.ts",
+          "message": "`toCodexVerdict` mixes computing with input: it checks failures, reads the answer file (`await readAnswer(path.join(dir, \"answer.json\"), label)`), then assembles the result. The `judge` closure in `codexJudge` also mixes I/O (`await writeFile(path.join(dir, \"schema.json\"), ...)`), the exec call, and verdict building in one body, which is not just calling steps in order. Other functions, such as `codexArgs` and `unwrapMessage`, are single-purpose and few-parameter.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.25
+          }
+        },
+        {
+          "path": "src/judge/kiro.ts",
+          "message": "In src/judge/kiro.ts the `judge` closure in `kiroJudge` mixes file I/O (`await mkdir(...)`, `await writeFile(...)`), process execution (`await exec(...)`), and answer computing (`return toKiroVerdict(stdout, requestLabel(request));`) in one body. It could be split into named steps, so the standard is not met. Most other helpers, such as `kiroArgs` and `kiroEvents`, do one thing.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.12
+          }
+        },
+        {
+          "path": "src/lines.ts",
+          "message": "Most helpers are small and take at most two parameters, with no boolean flag parameters. But `headerPath` picks between a quoted and an unquoted branch, `unquotePath` both tokenizes and decodes, and `parseHunks` handles file headers and hunk lines in one loop. Each of those could be split into named steps, which the standard counts as doing more than one thing.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.3
+          }
+        },
+        {
+          "path": "src/plan.ts",
+          "message": "In src/plan.ts, `requestsFor(rules: PlanRule[], llm: boolean | undefined)` takes a flag that selects between two behaviors: `return llm === false ? 0 : rules.reduce(...)`. That breaks the rule against boolean flag parameters. The other functions are short, but `planRule` also uses an `as never` cast with a comment to explain it, which hints at a mixed level of abstraction.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.15
+          }
+        },
+        {
+          "path": "src/report.ts",
+          "message": "Several functions mix computing a result with formatting. In `formatPlanText`, `const distinct = new Set(...)` is computed alongside the output string, and in `usageLine` the `input` total is summed inside the function that formats the line. `reasonLines` also builds two separate kinds of output (per-file and set lines) in one function.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.15
+          }
+        },
+        {
+          "path": "src/result.ts",
+          "message": "`summarize` in src/result.ts does three separate jobs: it sums usage (`const usage = results.reduce(...)`), counts statuses in a loop, and sums `outside`, then builds the report. Those could be named helpers, so the function does more than one thing. The other functions (`addTotals`, `ruleResult`, `restatus`, `exitCodeFor`) each do one thing and take at most two parameters with no boolean flags.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          }
+        },
+        {
+          "path": "src/rules/deterministic.ts",
+          "message": "No function takes a boolean flag, and most have at most two parameters and short bodies with no blank-line or comment sections. But `lineFindings` in src/rules/deterministic.ts combines parsing suppressions, testing each line, checking suppression, and building findings in one `flatMap`, and `checkRequire` inlines a filter with a suppression check before mapping findings. Both could be split into named steps, so the standard is only partly met.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.4
+          }
+        },
+        {
+          "path": "src/rules/llm.ts",
+          "message": "`lineAt(outcome: Judged, numbered: boolean)` and `outcomeFindings(outcome, threshold, numbered: boolean)` take a boolean that switches whether a line is kept, which the standard forbids. `judgedResult` also combines usage totals, findings, shaping, and status in one body, and `judgeOnce`, `setOutcomes`, and `outcomeFindings` take three to five parameters.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.08
+          }
+        },
+        {
+          "path": "src/sarif.ts",
+          "message": "The helpers (`region`, `locations`, `resultOf`, `ruleOf`, `rootUri`) each do one thing with at most two parameters and no boolean flags. `formatSarif` is the weak spot: it builds the driver, results, and run objects inline and then serializes with `JSON.stringify(..., null, 2)` plus a trailing newline, mixing construction with formatting in one body that could be split into named steps.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.45
+          }
+        },
+        {
+          "path": "src/schema.ts",
+          "message": "In `withoutSafeIntegerBounds`, the body does three things at once: recurses over arrays, filters out `maximum` keys, and rebuilds objects from the entries. The filter step could be a named helper. `configJsonSchema` also combines conversion, the `$id`/`title` metadata, and the spread of the stripped schema in one body. No function takes a boolean flag, and none takes more than one parameter.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.35
+          }
+        }
+      ],
+      "decisions": {
+        "src/baseline.ts": {
+          "type": "noul",
+          "noul": 0.35
+        },
+        "src/bin.ts": {
+          "type": "noul",
+          "noul": 0.95
+        },
+        "src/budget.ts": {
+          "type": "noul",
+          "noul": 0.6
+        },
+        "src/candidates.ts": {
+          "type": "noul",
+          "noul": 0.12
+        },
+        "src/check.ts": {
+          "type": "noul",
+          "noul": 0.2
+        },
+        "src/cli.ts": {
+          "type": "noul",
+          "noul": 0.1
+        },
+        "src/config.ts": {
+          "type": "noul",
+          "noul": 0.35
+        },
+        "src/errors.ts": {
+          "type": "noul",
+          "noul": 0.93
+        },
+        "src/files.ts": {
+          "type": "noul",
+          "noul": 0.05
+        },
+        "src/fixtures.ts": {
+          "type": "noul",
+          "noul": 0.4
+        },
+        "src/formats.ts": {
+          "type": "noul",
+          "noul": 0.95
+        },
+        "src/git.ts": {
+          "type": "noul",
+          "noul": 0.04
+        },
+        "src/github.ts": {
+          "type": "noul",
+          "noul": 0.7
+        },
+        "src/gitlab.ts": {
+          "type": "noul",
+          "noul": 0.8
+        },
+        "src/index.ts": {
+          "type": "noul",
+          "noul": 0.95
+        },
+        "src/init.ts": {
+          "type": "noul",
+          "noul": 0.65
+        },
+        "src/judge/cache.ts": {
+          "type": "noul",
+          "noul": 0.2
+        },
+        "src/judge/claude-code.ts": {
+          "type": "noul",
+          "noul": 0.7
+        },
+        "src/judge/cli.ts": {
+          "type": "noul",
+          "noul": 0.3
+        },
+        "src/judge/codex.ts": {
+          "type": "noul",
+          "noul": 0.25
+        },
+        "src/judge/index.ts": {
+          "type": "noul",
+          "noul": 0.92
+        },
+        "src/judge/judge.ts": {
+          "type": "noul",
+          "noul": 0.6
+        },
+        "src/judge/kiro.ts": {
+          "type": "noul",
+          "noul": 0.12
+        },
+        "src/judge/prompt.ts": {
+          "type": "noul",
+          "noul": 0.75
+        },
+        "src/lines.ts": {
+          "type": "noul",
+          "noul": 0.3
+        },
+        "src/plan.ts": {
+          "type": "noul",
+          "noul": 0.15
+        },
+        "src/pool.ts": {
+          "type": "noul",
+          "noul": 0.8
+        },
+        "src/report.ts": {
+          "type": "noul",
+          "noul": 0.15
+        },
+        "src/result.ts": {
+          "type": "noul",
+          "noul": 0.2
+        },
+        "src/rules/deterministic.ts": {
+          "type": "noul",
+          "noul": 0.4
+        },
+        "src/rules/llm.ts": {
+          "type": "noul",
+          "noul": 0.08
+        },
+        "src/sarif.ts": {
+          "type": "noul",
+          "noul": 0.45
+        },
+        "src/schema.ts": {
+          "type": "noul",
+          "noul": 0.35
+        },
+        "src/suppress.ts": {
+          "type": "noul",
+          "noul": 0.72
+        }
+      },
+      "usage": {
+        "inputTokens": 72,
+        "outputTokens": 29102,
+        "cacheReadInputTokens": 44101,
+        "cacheCreationInputTokens": 145022,
+        "requests": 34,
+        "cached": 0
+      }
+    },
+    {
+      "id": "errors-are-handled-not-hidden",
+      "kind": "standard",
+      "level": "error",
+      "description": "Every failure is handled or passed up with context",
+      "status": "fail",
+      "findings": [
+        {
+          "path": "src/candidates.ts",
+          "message": "In `namedFiles`, `files.flatMap((file) => underRoot(root, file) ?? [])` silently drops any user-named file outside the root with no error, which the standard's \"none is silently swallowed\" rule forbids. The `changedLinesFor` error and the rest of the file propagate errors with context, but the `undefined` sentinels for \"no restriction\" and \"not a work tree\" are only documented, not explicit errors.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.35
+          }
+        },
+        {
+          "path": "src/files.ts",
+          "message": "In src/files.ts, `isEmptyFile` swallows every `stat` error with `} catch { return false; }` (line 72), so an unreadable file silently counts as not empty, with no context kept. `pathExists` (`catch { return false; }`) also catches every error, not just \"not found\", so permission failures look like missing paths. The `underRoot` function returns `undefined` as a sentinel for \"outside root\" rather than an explicit error.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          }
+        },
+        {
+          "path": "src/fixtures.ts",
+          "message": "In readFixture, `readSourceFile(root, file).catch(() => undefined)` discards every error, not only a missing or binary file, and rethrows a generic CliError without the original cause (line 22). In testFixtures, `if (judge !== undefined)` silently skips a rule with no judge, so the caller cannot tell the rule was never tested.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.15
+          }
+        },
+        {
+          "path": "src/git.ts",
+          "message": "In `listedFiles`, the catch block calls `cliErrorMessage(error);` with its result discarded and then `return undefined;`. That swallows every error from `git()` (any `CliError`, including git missing or a permission failure) into a null-like value, which callers read as \"not a repository.\" The comment \"a bug still propagates\" does not hold for the git failures this catch takes in. The rest of the file wraps failures with git's stderr and the command name, so it mostly meets the standard.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          }
+        },
+        {
+          "path": "src/judge/cache.ts",
+          "message": "In src/judge/cache.ts, readEntry uses a bare `catch { return undefined; }` (line 17-19). That treats every failure, including permission or I/O errors, as a silent cache miss, which breaks the rule against catching broader errors than the code can handle. writeEntry does pass its error up with the file path and cause, which meets the standard.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.12
+          }
+        },
+        {
+          "path": "src/judge/codex.ts",
+          "message": "Error paths mostly name the cause, for example `the judge gave no verdict for ${label} (${errorMessage(error)})` and `codex: ${failure}`. But `toCodexUsage` returns zero tokens when there is no `turn.completed` event (`usage?.input_tokens ?? 0`), an empty value the caller cannot tell apart from real usage. `codexEvents` also silently drops any stdout line that fails to parse (`catch { return []; }`), though that may be intended noise filtering.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.4
+          }
+        },
+        {
+          "path": "src/judge/kiro.ts",
+          "message": "`parseFinalText` swallows a parse failure with `catch { return undefined; }` (line 95-96), so callers get a null-like value instead of an explicit error. `kiroEvents` (line 78-79) also uses `catch { return []; }` as control flow and silently drops schema-invalid events via `event.success ? [event.data] : []`.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.15
+          }
+        },
+        {
+          "path": "src/lines.ts",
+          "message": "src/lines.ts has no try/catch blocks, so nothing is swallowed by a catch. But parseHunks drops a hunk silently with `current?.push(range);` when no file header came first, and it returns an empty map for malformed input rather than an explicit error. headerPath also returns undefined for unrecognized lines without reporting them, so the file only partly meets the standard.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.4
+          }
+        },
+        {
+          "path": "src/pool.ts",
+          "message": "In src/pool.ts, `Math.min(limit, items.length)` with `limit` of 0 or below gives zero workers, so `mapLimit(items, 0, fn)` returns `[]` for non-empty input without error. That is the silent empty-value return the standard forbids. Errors from `fn` are not caught or swallowed, so that part complies.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.15
+          }
+        },
+        {
+          "path": "src/rules/llm.ts",
+          "message": "In src/rules/llm.ts, `judgeOnce` catches every error, not just `CliError`: `} catch (error) { halt.stopped = true; return { ...at(path), error: cliErrorMessage(error) }; }`. Its own doc comment says \"Any other error is a bug and propagates,\" so the code contradicts the stated design and catches a broader kind than it handles, unless `cliErrorMessage` rethrows non-CLI errors, which the file does not show. Also, `readContextFile` discards the underlying error with `.catch(() => undefined)` before throwing a new message.",
+          "decision": {
+            "type": "noul",
+            "noul": 0.3
+          }
+        }
+      ],
+      "decisions": {
+        "src/baseline.ts": {
+          "type": "noul",
+          "noul": 0.85
+        },
+        "src/bin.ts": {
+          "type": "noul",
+          "noul": 0.9
+        },
+        "src/budget.ts": {
+          "type": "noul",
+          "noul": 0.9
+        },
+        "src/candidates.ts": {
+          "type": "noul",
+          "noul": 0.35
+        },
+        "src/check.ts": {
+          "type": "noul",
+          "noul": 0.8
+        },
+        "src/cli.ts": {
+          "type": "noul",
+          "noul": 0.85
+        },
+        "src/config.ts": {
+          "type": "noul",
+          "noul": 0.8
+        },
+        "src/errors.ts": {
+          "type": "noul",
+          "noul": 0.87
+        },
+        "src/files.ts": {
+          "type": "noul",
+          "noul": 0.2
+        },
+        "src/fixtures.ts": {
+          "type": "noul",
+          "noul": 0.15
+        },
+        "src/formats.ts": {
+          "type": "noul",
+          "noul": 0.9
+        },
+        "src/git.ts": {
+          "type": "noul",
+          "noul": 0.2
+        },
+        "src/github.ts": {
+          "type": "noul",
+          "noul": 0.9
+        },
+        "src/gitlab.ts": {
+          "type": "noul",
+          "noul": 0.82
+        },
+        "src/index.ts": {
+          "type": "noul",
+          "noul": 0.9
+        },
+        "src/init.ts": {
+          "type": "noul",
+          "noul": 0.85
+        },
+        "src/judge/cache.ts": {
+          "type": "noul",
+          "noul": 0.12
+        },
+        "src/judge/claude-code.ts": {
+          "type": "noul",
+          "noul": 0.65
+        },
+        "src/judge/cli.ts": {
+          "type": "noul",
+          "noul": 0.72
+        },
+        "src/judge/codex.ts": {
+          "type": "noul",
+          "noul": 0.4
+        },
+        "src/judge/index.ts": {
+          "type": "noul",
+          "noul": 0.9
+        },
+        "src/judge/judge.ts": {
+          "type": "noul",
+          "noul": 0.9
+        },
+        "src/judge/kiro.ts": {
+          "type": "noul",
+          "noul": 0.15
+        },
+        "src/judge/prompt.ts": {
+          "type": "noul",
+          "noul": 0.92
+        },
+        "src/lines.ts": {
+          "type": "noul",
+          "noul": 0.4
+        },
+        "src/plan.ts": {
+          "type": "noul",
+          "noul": 0.88
+        },
+        "src/pool.ts": {
+          "type": "noul",
+          "noul": 0.15
+        },
+        "src/report.ts": {
+          "type": "noul",
+          "noul": 0.8
+        },
+        "src/result.ts": {
+          "type": "noul",
+          "noul": 0.9
+        },
+        "src/rules/deterministic.ts": {
+          "type": "noul",
+          "noul": 0.8
+        },
+        "src/rules/llm.ts": {
+          "type": "noul",
+          "noul": 0.3
+        },
+        "src/sarif.ts": {
+          "type": "noul",
+          "noul": 0.85
+        },
+        "src/schema.ts": {
+          "type": "noul",
+          "noul": 0.9
+        },
+        "src/suppress.ts": {
+          "type": "noul",
+          "noul": 0.85
+        }
+      },
+      "usage": {
+        "inputTokens": 68,
+        "outputTokens": 28780,
+        "cacheReadInputTokens": 33898,
+        "cacheCreationInputTokens": 142774,
+        "requests": 34,
+        "cached": 0
+      }
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 3,
+    "warned": 0,
+    "errored": 0,
+    "skipped": 0,
+    "usage": {
+      "inputTokens": 218,
+      "outputTokens": 98694,
+      "cacheReadInputTokens": 155297,
+      "cacheCreationInputTokens": 436142,
+      "requests": 102,
+      "cached": 0
+    }
+  }
+}

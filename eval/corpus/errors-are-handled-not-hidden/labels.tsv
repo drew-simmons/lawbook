@@ -1,0 +1,20 @@
+c01.ts	fail	empty catch swallows a write failure
+c02.ts	fail	logs and continues returning a blank profile as if it loaded
+c03.ts	fail	database failure becomes null, caller cannot tell it from not found
+c04.ts	fail	invalid input returns -1 instead of an error
+c05.ts	fail	any billing failure becomes an empty list
+c06.ts	fail	exception used for ordinary control flow
+c07.ts	fail	error messages name neither what went wrong nor the value
+c08.ts	fail	promise rejection swallowed with an empty catch callback
+c09.ts	fail	catches every error, including validation bugs, and returns defaults
+c10.ts	fail	callback ignores err and parses whatever came back
+c11.ts	pass	handles only ENOENT and rethrows the rest with context
+c12.ts	pass	rethrows with path and cause
+c13.ts	pass	top-level handler that reports and sets the exit code, exempt
+c14.ts	pass	explicit error result naming the value
+c15.ts	pass	no handling; failures propagate to the caller
+c16.ts	pass	find returning undefined is what the name promises
+c17.ts	pass	bounded retries then throws with cause
+c18.ts	pass	throws a message naming the bad value
+c19.ts	pass	maps 404 to a typed error and rethrows the rest
+c20.ts	pass	try/finally releases a lock and lets errors propagate

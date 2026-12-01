@@ -1,0 +1,15 @@
+rule | det dev F1 | det test P/R/F1 | llm test P/R/F1 | hybrid F1 | saved | flips | det ms
+comments-say-why | 0.89 | 0.80/0.80/0.80 | 0.83/1.00/0.91 | 0.83 | 50% | 0 | 3
+composition-over-inheritance | 0.83 | 0.71/1.00/0.83 | 1.00/1.00/1.00 | 0.83 | 70% | 0 | 16
+deep-modules | 0.75 | 1.00/0.60/0.75 | 0.67/0.80/0.73 | 0.73 | 30% | 0 | 8
+dependencies-are-injected | 0.91 | 0.83/1.00/0.91 | 1.00/1.00/1.00 | 0.91 | 60% | 0 | 7
+errors-are-handled-not-hidden | 1.00 | 0.80/0.80/0.80 | 0.83/1.00/0.91 | 0.83 | 50% | 0 | 58
+functions-do-one-thing | 0.77 | 0.83/1.00/0.91 | 0.63/1.00/0.77 | 0.77 | 60% | 0 | 50
+guard-clauses-over-nesting | 1.00 | 1.00/1.00/1.00 | 1.00/1.00/1.00 | 1.00 | 50% | 0 | 56
+names-reveal-intent | 0.67 | 0.67/0.80/0.73 | 1.00/1.00/1.00 | 0.83 | 60% | 0 | 53
+no-duplication | 0.75 | 1.00/0.40/0.57 | 0.83/1.00/0.91 | 0.91 | 20% | 0 | 848
+no-magic-values | 0.83 | 0.75/0.60/0.67 | 1.00/1.00/1.00 | 0.91 | 40% | 0 | 42
+no-speculative-generality | 0.89 | 1.00/0.80/0.89 | 1.00/1.00/1.00 | 1.00 | 40% | 0 | 47
+outbound-calls-are-bounded | 0.91 | 1.00/1.00/1.00 | 0.83/1.00/0.91 | 0.91 | 50% | 0 | 8
+tests-describe-behavior | 1.00 | 1.00/1.00/1.00 | 1.00/1.00/1.00 | 1.00 | 50% | 0 | 48
+pooled: det dev F1 0.86, det test F1 0.84 acc 0.85, llm test F1 0.93 acc 0.92, hybrid F1 0.88

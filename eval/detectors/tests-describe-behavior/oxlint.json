@@ -1,0 +1,9 @@
+{
+  "categories": { "correctness": "off" },
+  "plugins": ["vitest", "jest"],
+  "rules": {
+    "vitest/no-conditional-in-test": "error",
+    "jest/no-conditional-expect": "error",
+    "jest/max-expects": ["error", { "max": 3 }]
+  }
+}

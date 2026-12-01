@@ -1,0 +1,20 @@
+c01.ts	fail	override throws; subclass cannot stand in for the parent
+c02.ts	fail	override does nothing
+c03.ts	fail	inherits helpers for reuse alone
+c04.ts	fail	hierarchy three levels below the base
+c05.ts	fail	stack inherits every array method, not substitutable as a stack
+c06.ts	fail	square breaks the rectangle's setter contract
+c07.ts	fail	base class only shares infrastructure fields for reuse
+c08.ts	fail	component hierarchy three levels deep
+c09.ts	fail	override throws
+c10.ts	fail	inherits string helpers for reuse alone
+c11.ts	pass	transport composed in
+c12.ts	pass	error subclass substitutable for Error
+c13.ts	pass	interfaces, no inheritance
+c14.ts	pass	varying behavior passed in as a function
+c15.ts	pass	one level, subclass substitutable
+c16.ts	pass	stream subclass through the documented extension point
+c17.ts	pass	no classes
+c18.ts	pass	decorator by composition
+c19.ts	pass	two levels, every subclass substitutable
+c20.ts	pass	variation as plain objects

@@ -1,0 +1,241 @@
+[
+  {
+    "rule": "comments-say-why",
+    "files": 34,
+    "flagged": 0,
+    "flaggedFiles": [],
+    "ms": 6,
+    "top": []
+  },
+  {
+    "rule": "composition-over-inheritance",
+    "files": 34,
+    "flagged": 0,
+    "flaggedFiles": [],
+    "ms": 33,
+    "top": []
+  },
+  {
+    "rule": "deep-modules",
+    "files": 34,
+    "flagged": 0,
+    "flaggedFiles": [],
+    "ms": 33,
+    "top": []
+  },
+  {
+    "rule": "dependencies-are-injected",
+    "files": 34,
+    "flagged": 0,
+    "flaggedFiles": [],
+    "ms": 19,
+    "top": []
+  },
+  {
+    "rule": "errors-are-handled-not-hidden",
+    "files": 34,
+    "flagged": 4,
+    "flaggedFiles": [
+      "src/files.ts",
+      "src/judge/codex.ts",
+      "src/judge/kiro.ts",
+      "src/rules/llm.ts"
+    ],
+    "ms": 87,
+    "top": [
+      [
+        "catch-returns-placeholder",
+        5
+      ]
+    ]
+  },
+  {
+    "rule": "functions-do-one-thing",
+    "files": 34,
+    "flagged": 9,
+    "flaggedFiles": [
+      "src/check.ts",
+      "src/cli.ts",
+      "src/files.ts",
+      "src/git.ts",
+      "src/lines.ts",
+      "src/plan.ts",
+      "src/pool.ts",
+      "src/rules/deterministic.ts",
+      "src/rules/llm.ts"
+    ],
+    "ms": 63,
+    "top": [
+      [
+        "predicate-with-side-effects",
+        7
+      ],
+      [
+        "comment-sections",
+        4
+      ],
+      [
+        "boolean-flag-parameter",
+        4
+      ]
+    ]
+  },
+  {
+    "rule": "guard-clauses-over-nesting",
+    "files": 34,
+    "flagged": 0,
+    "flaggedFiles": [],
+    "ms": 54,
+    "top": []
+  },
+  {
+    "rule": "names-reveal-intent",
+    "files": 34,
+    "flagged": 17,
+    "flaggedFiles": [
+      "src/baseline.ts",
+      "src/bin.ts",
+      "src/check.ts",
+      "src/cli.ts",
+      "src/config.ts",
+      "src/fixtures.ts",
+      "src/github.ts",
+      "src/gitlab.ts",
+      "src/plan.ts",
+      "src/pool.ts",
+      "src/report.ts",
+      "src/result.ts",
+      "src/sarif.ts",
+      "src/judge/claude-code.ts",
+      "src/judge/cli.ts",
+      "src/judge/kiro.ts",
+      "src/rules/llm.ts"
+    ],
+    "ms": 70,
+    "top": [
+      [
+        "eslint(id-denylist)",
+        71
+      ],
+      [
+        "eslint(id-length)",
+        9
+      ],
+      [
+        "predicate-returns-non-boolean",
+        2
+      ]
+    ]
+  },
+  {
+    "rule": "no-duplication",
+    "files": 34,
+    "flagged": 7,
+    "flaggedFiles": [
+      "src/cli.ts",
+      "src/config.ts",
+      "src/files.ts",
+      "src/report.ts",
+      "src/judge/claude-code.ts",
+      "src/judge/codex.ts",
+      "src/rules/llm.ts"
+    ],
+    "ms": 1430,
+    "top": [
+      [
+        "clone",
+        14
+      ]
+    ]
+  },
+  {
+    "rule": "no-magic-values",
+    "files": 34,
+    "flagged": 4,
+    "flaggedFiles": [
+      "src/config.ts",
+      "src/git.ts",
+      "src/judge/claude-code.ts",
+      "src/judge/cli.ts"
+    ],
+    "ms": 53,
+    "top": [
+      [
+        "eslint(no-magic-numbers)",
+        11
+      ]
+    ]
+  },
+  {
+    "rule": "no-speculative-generality",
+    "files": 34,
+    "flagged": 0,
+    "flaggedFiles": [],
+    "ms": 65,
+    "top": []
+  },
+  {
+    "rule": "outbound-calls-are-bounded",
+    "files": 34,
+    "flagged": 5,
+    "flaggedFiles": [
+      "src/git.ts",
+      "src/judge/claude-code.ts",
+      "src/judge/cli.ts",
+      "src/judge/codex.ts",
+      "src/judge/kiro.ts"
+    ],
+    "ms": 36,
+    "top": [
+      [
+        "spawn-without-timeout",
+        3
+      ],
+      [
+        "subprocess-without-timeout",
+        2
+      ]
+    ]
+  },
+  {
+    "rule": "tests-describe-behavior",
+    "files": 25,
+    "flagged": 19,
+    "flaggedFiles": [
+      "tests/baseline.test.ts",
+      "tests/budget.test.ts",
+      "tests/cache.test.ts",
+      "tests/check.test.ts",
+      "tests/cli-judge.test.ts",
+      "tests/cli.test.ts",
+      "tests/example.test.ts",
+      "tests/extends.test.ts",
+      "tests/files.test.ts",
+      "tests/fixtures.test.ts",
+      "tests/hooks.test.ts",
+      "tests/init.test.ts",
+      "tests/lines.test.ts",
+      "tests/llm.test.ts",
+      "tests/plan.test.ts",
+      "tests/pool.test.ts",
+      "tests/report.test.ts",
+      "tests/schema.test.ts",
+      "tests/suppress.test.ts"
+    ],
+    "ms": 92,
+    "top": [
+      [
+        "jest(max-expects)",
+        61
+      ],
+      [
+        "vitest(no-conditional-in-test)",
+        11
+      ],
+      [
+        "loop-in-test",
+        6
+      ]
+    ]
+  }
+]

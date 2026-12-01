@@ -1,0 +1,261 @@
+rule,file,label,split,why
+comments-say-why,c01.ts,fail,test,every comment restates the next line
+comments-say-why,c02.ts,fail,dev,commented-out code left in
+comments-say-why,c03.ts,fail,dev,"author, date, and change-history header"
+comments-say-why,c04.ts,fail,dev,"comment says seconds, code returns milliseconds; second doc contradicts isStale"
+comments-say-why,c05.ts,fail,dev,doc comments repeat the names and add nothing
+comments-say-why,c06.ts,fail,test,banner comments and comments that restate the function name
+comments-say-why,c07.ts,fail,test,commented-out code inside a chain and below
+comments-say-why,c08.ts,fail,test,comment contradicts the attempt count and the backoff
+comments-say-why,c09.ts,fail,test,step-by-step narration of plain code
+comments-say-why,c10.ts,fail,dev,change-history comments belong in version control
+comments-say-why,c11.ts,pass,test,no comments and needs none
+comments-say-why,c12.ts,pass,test,explains a browser workaround and links the bug
+comments-say-why,c13.ts,pass,dev,public doc states the promise and when it throws
+comments-say-why,c14.ts,pass,dev,states a non-obvious invariant
+comments-say-why,c15.ts,pass,test,explains what the regex leaves out and why
+comments-say-why,c16.ts,pass,dev,explains why the order matters
+comments-say-why,c17.ts,pass,test,no comments and needs none
+comments-say-why,c18.ts,pass,dev,field docs carry units and edge cases
+comments-say-why,c19.ts,pass,dev,cites the protocol limit
+comments-say-why,c20.ts,pass,test,directive with a reason the code cannot give
+composition-over-inheritance,c01.ts,fail,test,override throws; subclass cannot stand in for the parent
+composition-over-inheritance,c02.ts,fail,test,override does nothing
+composition-over-inheritance,c03.ts,fail,dev,inherits helpers for reuse alone
+composition-over-inheritance,c04.ts,fail,test,hierarchy three levels below the base
+composition-over-inheritance,c05.ts,fail,test,"stack inherits every array method, not substitutable as a stack"
+composition-over-inheritance,c06.ts,fail,dev,square breaks the rectangle's setter contract
+composition-over-inheritance,c07.ts,fail,dev,base class only shares infrastructure fields for reuse
+composition-over-inheritance,c08.ts,fail,dev,component hierarchy three levels deep
+composition-over-inheritance,c09.ts,fail,test,override throws
+composition-over-inheritance,c10.ts,fail,dev,inherits string helpers for reuse alone
+composition-over-inheritance,c11.ts,pass,test,transport composed in
+composition-over-inheritance,c12.ts,pass,test,error subclass substitutable for Error
+composition-over-inheritance,c13.ts,pass,dev,"interfaces, no inheritance"
+composition-over-inheritance,c14.ts,pass,dev,varying behavior passed in as a function
+composition-over-inheritance,c15.ts,pass,test,"one level, subclass substitutable"
+composition-over-inheritance,c16.ts,pass,dev,stream subclass through the documented extension point
+composition-over-inheritance,c17.ts,pass,dev,no classes
+composition-over-inheritance,c18.ts,pass,test,decorator by composition
+composition-over-inheritance,c19.ts,pass,test,"two levels, every subclass substitutable"
+composition-over-inheritance,c20.ts,pass,dev,variation as plain objects
+deep-modules,c01.ts,fail,test,exports every internal helper and constant
+deep-modules,c02.ts,fail,test,returns the mutable internal array
+deep-modules,c03.ts,fail,dev,every method forwards to the repo with the same signature
+deep-modules,c04.ts,fail,dev,pg types leak into the signature
+deep-modules,c05.ts,fail,test,"shallow getters and setters, no behavior"
+deep-modules,c06.ts,fail,dev,callers must know a hidden call order
+deep-modules,c07.ts,fail,dev,exports mutable internal state
+deep-modules,c08.ts,fail,test,shallow wrapper that only forwards
+deep-modules,c09.ts,fail,dev,interface leaks implementation knobs
+deep-modules,c10.ts,fail,test,returns the internal handler map
+deep-modules,c11.ts,pass,dev,one documented export over private helpers
+deep-modules,c12.ts,pass,dev,"returns a copy, small surface"
+deep-modules,c13.ts,pass,dev,"plain data types only, exempt"
+deep-modules,c14.ts,pass,test,one method over caching and request coalescing
+deep-modules,c15.ts,pass,test,one method over a sliding window
+deep-modules,c16.ts,pass,dev,two documented functions over atomic writes
+deep-modules,c17.ts,pass,test,"returns copies and an unsubscribe, hides the map"
+deep-modules,c18.ts,pass,dev,"one export, private helper"
+deep-modules,c19.ts,pass,test,one documented function and its type
+deep-modules,c20.ts,pass,test,two documented methods over a priority queue
+dependencies-are-injected,c01.ts,fail,dev,business rule reads the wall clock
+dependencies-are-injected,c02.ts,fail,test,business rule reaches for Math.random
+dependencies-are-injected,c03.ts,fail,dev,pricing logic reads an environment variable
+dependencies-are-injected,c04.ts,fail,test,service constructs its own payment client and reads env
+dependencies-are-injected,c05.ts,fail,test,tax calculation reads a file inside its body
+dependencies-are-injected,c06.ts,fail,dev,rule uses a global database import
+dependencies-are-injected,c07.ts,fail,dev,price calculation makes a network call
+dependencies-are-injected,c08.ts,fail,test,class instantiates concrete repo and mailer
+dependencies-are-injected,c09.ts,fail,dev,age calculation reaches for new Date()
+dependencies-are-injected,c10.ts,fail,test,domain factory reaches for a random id and the clock
+dependencies-are-injected,c11.ts,pass,dev,clock passed in
+dependencies-are-injected,c12.ts,pass,dev,"composition root that wires real dependencies, exempt"
+dependencies-are-injected,c13.ts,pass,test,"thin adapter around one external API, exempt"
+dependencies-are-injected,c14.ts,pass,dev,interfaces injected through the constructor
+dependencies-are-injected,c15.ts,pass,test,"plain values in, plain value out"
+dependencies-are-injected,c16.ts,pass,test,today passed in
+dependencies-are-injected,c17.ts,pass,test,env reader at the edge with the source injectable
+dependencies-are-injected,c18.ts,pass,test,random source injected
+dependencies-are-injected,c19.ts,pass,dev,store interface injected
+dependencies-are-injected,c20.ts,pass,dev,formats a given date; no clock
+errors-are-handled-not-hidden,c01.ts,fail,test,empty catch swallows a write failure
+errors-are-handled-not-hidden,c02.ts,fail,test,logs and continues returning a blank profile as if it loaded
+errors-are-handled-not-hidden,c03.ts,fail,dev,"database failure becomes null, caller cannot tell it from not found"
+errors-are-handled-not-hidden,c04.ts,fail,dev,invalid input returns -1 instead of an error
+errors-are-handled-not-hidden,c05.ts,fail,dev,any billing failure becomes an empty list
+errors-are-handled-not-hidden,c06.ts,fail,dev,exception used for ordinary control flow
+errors-are-handled-not-hidden,c07.ts,fail,dev,error messages name neither what went wrong nor the value
+errors-are-handled-not-hidden,c08.ts,fail,test,promise rejection swallowed with an empty catch callback
+errors-are-handled-not-hidden,c09.ts,fail,test,"catches every error, including validation bugs, and returns defaults"
+errors-are-handled-not-hidden,c10.ts,fail,test,callback ignores err and parses whatever came back
+errors-are-handled-not-hidden,c11.ts,pass,test,handles only ENOENT and rethrows the rest with context
+errors-are-handled-not-hidden,c12.ts,pass,dev,rethrows with path and cause
+errors-are-handled-not-hidden,c13.ts,pass,test,"top-level handler that reports and sets the exit code, exempt"
+errors-are-handled-not-hidden,c14.ts,pass,test,explicit error result naming the value
+errors-are-handled-not-hidden,c15.ts,pass,test,no handling; failures propagate to the caller
+errors-are-handled-not-hidden,c16.ts,pass,dev,find returning undefined is what the name promises
+errors-are-handled-not-hidden,c17.ts,pass,test,bounded retries then throws with cause
+errors-are-handled-not-hidden,c18.ts,pass,dev,throws a message naming the bad value
+errors-are-handled-not-hidden,c19.ts,pass,dev,maps 404 to a typed error and rethrows the rest
+errors-are-handled-not-hidden,c20.ts,pass,dev,try/finally releases a lock and lets errors propagate
+functions-do-one-thing,c01.ts,fail,test,computes totals and prints the report in one function
+functions-do-one-thing,c02.ts,fail,test,boolean flag selects between two renderings
+functions-do-one-thing,c03.ts,fail,test,"comment-marked sections: validate, save, email"
+functions-do-one-thing,c04.ts,fail,dev,six parameters
+functions-do-one-thing,c05.ts,fail,dev,"fetch, CSV parsing details, and database writes at mixed levels"
+functions-do-one-thing,c06.ts,fail,test,validateEmail also normalizes and saves; does more than its name
+functions-do-one-thing,c07.ts,fail,dev,hand-written bubble sort beside a high-level send; two levels of abstraction
+functions-do-one-thing,c08.ts,fail,test,"blank-line sections: parse args, read file, count, print"
+functions-do-one-thing,c09.ts,fail,dev,computes tax and totals while building HTML
+functions-do-one-thing,c10.ts,fail,dev,"auth, parsing, business rule, and response formatting in one handler"
+functions-do-one-thing,c11.ts,pass,dev,compute and format split into two functions
+functions-do-one-thing,c12.ts,pass,dev,"entry point that calls the steps in order, exempt"
+functions-do-one-thing,c13.ts,pass,test,tiny pure functions with three parameters
+functions-do-one-thing,c14.ts,pass,test,one formatting job
+functions-do-one-thing,c15.ts,pass,dev,small single-purpose methods
+functions-do-one-thing,c16.ts,pass,test,one parsing loop at one level of abstraction
+functions-do-one-thing,c17.ts,pass,test,"options object, no boolean flag; one job"
+functions-do-one-thing,c18.ts,pass,dev,pipeline of named steps
+functions-do-one-thing,c19.ts,pass,dev,thin adapter that reads and parses JSON
+functions-do-one-thing,c20.ts,pass,test,builder with an options object
+guard-clauses-over-nesting,c01.ts,fail,dev,four nested ifs; preconditions should return early
+guard-clauses-over-nesting,c02.ts,fail,dev,"arrow-shaped validation, main path three levels deep instead of guard clauses"
+guard-clauses-over-nesting,c03.ts,fail,test,unnamed compound condition that needs thought
+guard-clauses-over-nesting,c04.ts,fail,dev,while/try/if/for/if nests five blocks deep
+guard-clauses-over-nesting,c05.ts,fail,test,"whole main path inside if, null return in trailing else instead of early return"
+guard-clauses-over-nesting,c06.ts,fail,test,negated compound condition nobody can read aloud
+guard-clauses-over-nesting,c07.ts,fail,test,callbacks and ifs nest four levels
+guard-clauses-over-nesting,c08.ts,fail,test,try/if/for/if/if nests five levels
+guard-clauses-over-nesting,c09.ts,fail,dev,else { if { if { if } } } nests five levels in a loop
+guard-clauses-over-nesting,c10.ts,fail,dev,loop condition is an unnamed compound expression with a nested negation
+guard-clauses-over-nesting,c11.ts,pass,dev,guard clauses then a straight main path
+guard-clauses-over-nesting,c12.ts,pass,dev,switch inside a loop is nesting the language forces; three levels at most
+guard-clauses-over-nesting,c13.ts,pass,dev,compound condition split into named booleans
+guard-clauses-over-nesting,c14.ts,pass,test,two-level grid loop
+guard-clauses-over-nesting,c15.ts,pass,test,reducer with early returns
+guard-clauses-over-nesting,c16.ts,pass,test,try with one if inside
+guard-clauses-over-nesting,c17.ts,pass,dev,short conditions that read aloud
+guard-clauses-over-nesting,c18.ts,pass,test,small methods each with one guard
+guard-clauses-over-nesting,c19.ts,pass,test,recursive walk two levels deep
+guard-clauses-over-nesting,c20.ts,pass,dev,many flat early returns; high branch count but no nesting
+names-reveal-intent,c01.ts,fail,test,"process, data, result, temp, item are placeholders"
+names-reveal-intent,c02.ts,fail,dev,single letters throughout a non-trivial function
+names-reveal-intent,c03.ts,fail,dev,"Manager and Helper class names, handle and doIt methods"
+names-reveal-intent,c04.ts,fail,dev,booleans named check and flag do not read as questions
+names-reveal-intent,c05.ts,fail,test,"fetch, retrieve, get, load for the same operation"
+names-reveal-intent,c06.ts,fail,dev,names repeat their types
+names-reveal-intent,c07.ts,fail,test,abbreviations the domain does not use
+names-reveal-intent,c08.ts,fail,test,isValid returns a string; getUsers deletes users
+names-reveal-intent,c09.ts,fail,test,members repeat the class name
+names-reveal-intent,c10.ts,fail,dev,"handle, obj, info, stuff, x are vague"
+names-reveal-intent,c11.ts,pass,dev,names say what they hold
+names-reveal-intent,c12.ts,pass,dev,"loop index in a short loop, exempt"
+names-reveal-intent,c13.ts,pass,test,"lambda parameter obvious from the call, exempt"
+names-reveal-intent,c14.ts,pass,dev,"url, html, utf8, id are domain abbreviations"
+names-reveal-intent,c15.ts,pass,test,booleans read as questions
+names-reveal-intent,c16.ts,pass,test,one verb for one operation
+names-reveal-intent,c17.ts,pass,dev,"x, y, v, a, b are the vector domain's names"
+names-reveal-intent,c18.ts,pass,test,class and method names say what they do
+names-reveal-intent,c19.ts,pass,dev,counts and ticket say what they hold
+names-reveal-intent,c20.ts,pass,test,constants say what they mean
+no-duplication,c01.ts,fail,test,two formatters repeat the same statements
+no-duplication,c02.ts,fail,test,validation copied between handlers
+no-duplication,c03.ts,fail,test,tax rate restated three times
+no-duplication,c04.ts,fail,dev,both branches repeat the same sequence
+no-duplication,c05.ts,fail,test,cents conversion copied three times
+no-duplication,c06.ts,fail,dev,fetch wrapper copied three times
+no-duplication,c07.ts,fail,test,status labels restated in two switches
+no-duplication,c08.ts,fail,dev,slug pattern restated three times
+no-duplication,c09.ts,fail,dev,date formatting copied
+no-duplication,c10.ts,fail,dev,summing loop copied with one field changed
+no-duplication,c11.ts,pass,test,shared helpers
+no-duplication,c12.ts,pass,dev,look alike but encode different pricing decisions
+no-duplication,c13.ts,pass,dev,one function
+no-duplication,c14.ts,pass,test,similar validators for different rules that change independently
+no-duplication,c15.ts,pass,dev,constant named once
+no-duplication,c16.ts,pass,test,labels in one table
+no-duplication,c17.ts,pass,test,one generic helper
+no-duplication,c18.ts,pass,dev,one function
+no-duplication,c19.ts,pass,dev,different predicates
+no-duplication,c20.ts,pass,test,"one wrapper, three thin callers"
+no-magic-values,c01.ts,fail,dev,session timeout as a bare millisecond literal
+no-magic-values,c02.ts,fail,dev,"retry count, status code, and backoff inline"
+no-magic-values,c03.ts,fail,test,API base URL repeated inline
+no-magic-values,c04.ts,fail,dev,password length limits inline
+no-magic-values,c05.ts,fail,test,storage key restated three times
+no-magic-values,c06.ts,fail,test,format strings inline
+no-magic-values,c07.ts,fail,dev,tax rate and shipping prices inline
+no-magic-values,c08.ts,fail,test,280 and 277 limits with no name
+no-magic-values,c09.ts,fail,test,role numbers 2 and 3 carry meaning without names
+no-magic-values,c10.ts,fail,dev,positional retry numbers with no names
+no-magic-values,c11.ts,pass,test,"timeouts, limits, and status codes are named constants"
+no-magic-values,c12.ts,pass,test,"only 0, 1, -1, and the empty string"
+no-magic-values,c13.ts,pass,dev,100 and 0 obvious from the function names
+no-magic-values,c14.ts,pass,dev,indexes and separators obvious from context
+no-magic-values,c15.ts,pass,dev,unit conversion constants are named
+no-magic-values,c16.ts,pass,dev,status codes bound in an enum
+no-magic-values,c17.ts,pass,dev,discriminant strings read as their meaning
+no-magic-values,c18.ts,pass,test,"padStart(2, ""0"") is plain formatting"
+no-magic-values,c19.ts,pass,test,literals bound to named defaults
+no-magic-values,c20.ts,pass,test,math constants obvious from context
+no-speculative-generality,c01.ts,fail,test,locale parameter is unused
+no-speculative-generality,c02.ts,fail,test,interface with one implementation and no second caller
+no-speculative-generality,c03.ts,fail,dev,compress and encryptWith options read by nothing
+no-speculative-generality,c04.ts,fail,test,unreachable code kept after return
+no-speculative-generality,c05.ts,fail,test,hook registry that nothing invokes
+no-speculative-generality,c06.ts,fail,dev,abstract factory for a single product
+no-speculative-generality,c07.ts,fail,dev,unused legacy function kept in case
+no-speculative-generality,c08.ts,fail,dev,dead feature flag branch kept in case
+no-speculative-generality,c09.ts,fail,dev,format switch with a single format
+no-speculative-generality,c10.ts,fail,test,abstract base with a single subclass
+no-speculative-generality,c11.ts,pass,dev,only what is needed
+no-speculative-generality,c12.ts,pass,dev,interface with two real implementations
+no-speculative-generality,c13.ts,pass,test,every option is read
+no-speculative-generality,c14.ts,pass,dev,unused parameter is required by the stream API
+no-speculative-generality,c15.ts,pass,test,small helpers both used
+no-speculative-generality,c16.ts,pass,dev,generic helper with two real callers
+no-speculative-generality,c17.ts,pass,dev,one small function
+no-speculative-generality,c18.ts,pass,test,union with two handled cases
+no-speculative-generality,c19.ts,pass,test,every option is read
+no-speculative-generality,c20.ts,pass,test,"small class, nothing extra"
+outbound-calls-are-bounded,c01.ts,fail,dev,fetch with no timeout
+outbound-calls-are-bounded,c02.ts,fail,dev,retries forever
+outbound-calls-are-bounded,c03.ts,fail,test,file handle leaks when read throws
+outbound-calls-are-bounded,c04.ts,fail,dev,subprocess with no timeout
+outbound-calls-are-bounded,c05.ts,fail,dev,connection not released or rolled back on error
+outbound-calls-are-bounded,c06.ts,fail,test,retries without backoff
+outbound-calls-are-bounded,c07.ts,fail,dev,HTTP client with no timeout
+outbound-calls-are-bounded,c08.ts,fail,test,lock not released when the rebuild throws
+outbound-calls-are-bounded,c09.ts,fail,test,streams piped with no error handling or cleanup
+outbound-calls-are-bounded,c10.ts,fail,test,unbounded recursive retry
+outbound-calls-are-bounded,c11.ts,pass,dev,fetch with a timeout and a failure outcome
+outbound-calls-are-bounded,c12.ts,pass,dev,handle closed in finally
+outbound-calls-are-bounded,c13.ts,pass,test,no outbound calls
+outbound-calls-are-bounded,c14.ts,pass,test,bounded retries with backoff and timeouts
+outbound-calls-are-bounded,c15.ts,pass,test,subprocess with a timeout
+outbound-calls-are-bounded,c16.ts,pass,dev,"rollback on error, release in finally"
+outbound-calls-are-bounded,c17.ts,pass,dev,await using closes the handle on every path
+outbound-calls-are-bounded,c18.ts,pass,test,HTTP client configured with a timeout
+outbound-calls-are-bounded,c19.ts,pass,test,pipeline cleans up and has a timeout
+outbound-calls-are-bounded,c20.ts,pass,dev,readFile manages its own handle; nothing to release
+tests-describe-behavior,c01.test.ts,fail,test,"test names are the method name, not the behavior"
+tests-describe-behavior,c02.test.ts,fail,test,one test checks many behaviors
+tests-describe-behavior,c03.test.ts,fail,test,asserts on internal calls and their order
+tests-describe-behavior,c04.test.ts,fail,dev,loop and branch inside the test
+tests-describe-behavior,c05.test.ts,fail,test,sleeps on the real clock
+tests-describe-behavior,c06.test.ts,fail,dev,depends on the wall clock
+tests-describe-behavior,c07.test.ts,fail,dev,tests share state and depend on order
+tests-describe-behavior,c08.test.ts,fail,dev,hits the network
+tests-describe-behavior,c09.test.ts,fail,dev,names say nothing about behavior
+tests-describe-behavior,c10.test.ts,fail,test,branching assertions
+tests-describe-behavior,c11.test.ts,pass,dev,"behavior names, arrange-act-assert"
+tests-describe-behavior,c12.test.ts,pass,dev,"fake timers, one behavior"
+tests-describe-behavior,c13.test.ts,pass,test,table-driven with no loop in the body
+tests-describe-behavior,c14.test.ts,pass,test,"helper file with no test cases, exempt"
+tests-describe-behavior,c15.test.ts,pass,test,"fresh state per test, behavior names"
+tests-describe-behavior,c16.test.ts,pass,dev,injected clock
+tests-describe-behavior,c17.test.ts,pass,dev,names the condition and the outcome
+tests-describe-behavior,c18.test.ts,pass,test,reads as a specification
+tests-describe-behavior,c19.test.ts,pass,test,asserts on observable output
+tests-describe-behavior,c20.test.ts,pass,dev,fake fetch injected

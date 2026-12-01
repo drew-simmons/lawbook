@@ -1,0 +1,20 @@
+c01.ts	fail	business rule reads the wall clock
+c02.ts	fail	business rule reaches for Math.random
+c03.ts	fail	pricing logic reads an environment variable
+c04.ts	fail	service constructs its own payment client and reads env
+c05.ts	fail	tax calculation reads a file inside its body
+c06.ts	fail	rule uses a global database import
+c07.ts	fail	price calculation makes a network call
+c08.ts	fail	class instantiates concrete repo and mailer
+c09.ts	fail	age calculation reaches for new Date()
+c10.ts	fail	domain factory reaches for a random id and the clock
+c11.ts	pass	clock passed in
+c12.ts	pass	composition root that wires real dependencies, exempt
+c13.ts	pass	thin adapter around one external API, exempt
+c14.ts	pass	interfaces injected through the constructor
+c15.ts	pass	plain values in, plain value out
+c16.ts	pass	today passed in
+c17.ts	pass	env reader at the edge with the source injectable
+c18.ts	pass	random source injected
+c19.ts	pass	store interface injected
+c20.ts	pass	formats a given date; no clock
