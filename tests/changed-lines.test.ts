@@ -161,7 +161,10 @@ test("a candidate with no changed lines costs no request, in the run and in the 
   ];
   const result = await lawbookWith(fake.deps, ...args);
   expect(result.code).toBe(0);
-  expect(fake.requests.map((request) => request.files[0]?.path).toSorted()).toEqual(["a.ts", "b.ts"]);
+  expect(fake.requests.map((request) => request.files[0]?.path).toSorted()).toEqual([
+    "a.ts",
+    "b.ts",
+  ]);
   const plan = await lawbook(...args, "--dry-run");
   expect(plan.stdout).toBe(
     "PLAN actionable-errors (standard, 2 files)\n  a.ts\n  b.ts\n\n2 files, 2 model requests\n",
