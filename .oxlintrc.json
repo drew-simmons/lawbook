@@ -5,5 +5,5 @@
     "correctness": "error",
     "suspicious": "error"
   },
-  "ignorePatterns": ["docs/**"]
+  "ignorePatterns": ["docs/**", "eval/corpus/**"]
 }

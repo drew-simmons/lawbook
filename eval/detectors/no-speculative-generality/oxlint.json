@@ -1,0 +1,12 @@
+{
+  "categories": { "correctness": "off" },
+  "plugins": [],
+  "rules": {
+    "no-unused-vars": [
+      "error",
+      { "args": "after-used", "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
+    ],
+    "no-unreachable": "error",
+    "no-constant-condition": "error"
+  }
+}

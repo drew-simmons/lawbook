@@ -1,0 +1,9 @@
+{
+  "categories": { "correctness": "off" },
+  "plugins": [],
+  "rules": {
+    "max-params": ["error", { "max": 4 }],
+    "max-statements": ["error", { "max": 10 }],
+    "max-lines-per-function": ["error", { "max": 30, "skipBlankLines": true, "skipComments": true }]
+  }
+}

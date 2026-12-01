@@ -1,0 +1,20 @@
+c01.ts	fail	locale parameter is unused
+c02.ts	fail	interface with one implementation and no second caller
+c03.ts	fail	compress and encryptWith options read by nothing
+c04.ts	fail	unreachable code kept after return
+c05.ts	fail	hook registry that nothing invokes
+c06.ts	fail	abstract factory for a single product
+c07.ts	fail	unused legacy function kept in case
+c08.ts	fail	dead feature flag branch kept in case
+c09.ts	fail	format switch with a single format
+c10.ts	fail	abstract base with a single subclass
+c11.ts	pass	only what is needed
+c12.ts	pass	interface with two real implementations
+c13.ts	pass	every option is read
+c14.ts	pass	unused parameter is required by the stream API
+c15.ts	pass	small helpers both used
+c16.ts	pass	generic helper with two real callers
+c17.ts	pass	one small function
+c18.ts	pass	union with two handled cases
+c19.ts	pass	every option is read
+c20.ts	pass	small class, nothing extra

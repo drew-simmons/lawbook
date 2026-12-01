@@ -1,0 +1,7 @@
+export async function getWeather(city: string): Promise<{ tempC: number }> {
+  const response = await fetch(`https://weather.example.com/v1/current?city=${encodeURIComponent(city)}`);
+  if (!response.ok) {
+    throw new Error(`weather lookup for ${city} failed with ${response.status}`);
+  }
+  return (await response.json()) as { tempC: number };
+}

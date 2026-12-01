@@ -1,0 +1,17 @@
+[
+  {
+    "id": "commented-out-code",
+    "pattern": "^\\s*(//|\\*)\\s*(const|let|var|return|if|for|await|export|import|function|orders|\\.)\\b.*"
+  },
+  { "id": "commented-out-statement", "pattern": "^\\s*//.*[;{]\\s*$" },
+  {
+    "id": "history-comment",
+    "pattern": "(Author|Created|Modified):|^\\s*(//|\\*)\\s*\\d{4}-\\d{2}-\\d{2}"
+  },
+  { "id": "banner-comment", "pattern": "^\\s*//\\s*[=*#-]{5,}" },
+  {
+    "id": "narrating-comment",
+    "pattern": "^\\s*//\\s*(loop|increment|return|check if|start|set|get|split|trim|lowercase|remove|create|call|this function)\\b"
+  },
+  { "id": "restating-doc", "pattern": "@(param \\w+|returns) The \\w+\\.\\s*$" }
+]

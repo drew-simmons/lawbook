@@ -1,0 +1,9 @@
+{
+  "categories": { "correctness": "off" },
+  "plugins": [],
+  "rules": {
+    "max-depth": ["error", { "max": 3 }],
+    "no-else-return": ["error", { "allowElseIf": false }],
+    "max-nested-callbacks": ["error", { "max": 2 }]
+  }
+}

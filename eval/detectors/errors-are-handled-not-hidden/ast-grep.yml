@@ -1,0 +1,66 @@
+id: catch-only-logs
+rule:
+  kind: catch_clause
+  has:
+    field: body
+    has: { pattern: "console.$M($$$)", stopBy: end }
+    not:
+      has:
+        stopBy: end
+        any: [{ kind: throw_statement }, { kind: return_statement }]
+---
+id: catch-returns-placeholder
+rule:
+  kind: catch_clause
+  has:
+    field: body
+    has:
+      stopBy: end
+      kind: return_statement
+      has:
+        any:
+          - kind: "null"
+          - kind: array
+          - kind: object
+          - kind: "false"
+          - kind: "true"
+          - pattern: "-1"
+    not: { has: { kind: throw_statement, stopBy: end } }
+---
+id: returns-minus-one
+rule: { pattern: "return -1" }
+---
+id: empty-catch-callback
+rule:
+  any:
+    - pattern: "$P.catch(() => {})"
+    - pattern: "$P.catch(function () {})"
+---
+id: vague-error-message
+rule:
+  pattern: "new $E($MSG)"
+constraints:
+  E: { regex: "Error$" }
+  MSG: { kind: string, regex: '^["''][^"'' ]*( [^"'' ]*)?["'']$' }
+---
+id: throw-caught-locally
+rule:
+  kind: try_statement
+  all:
+    - has:
+        field: body
+        has: { pattern: "throw new $C($$$)", stopBy: end }
+    - has:
+        field: handler
+        has: { pattern: "$X instanceof $C", stopBy: end }
+---
+id: ignored-callback-error
+rule:
+  kind: arrow_function
+  has:
+    field: parameters
+    has: { nthChild: 1, has: { pattern: $ERR } }
+  not:
+    has: { field: body, has: { pattern: $ERR, stopBy: end } }
+constraints:
+  ERR: { regex: "^err(or)?$" }

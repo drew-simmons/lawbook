@@ -1,0 +1,20 @@
+c01.test.ts	fail	test names are the method name, not the behavior
+c02.test.ts	fail	one test checks many behaviors
+c03.test.ts	fail	asserts on internal calls and their order
+c04.test.ts	fail	loop and branch inside the test
+c05.test.ts	fail	sleeps on the real clock
+c06.test.ts	fail	depends on the wall clock
+c07.test.ts	fail	tests share state and depend on order
+c08.test.ts	fail	hits the network
+c09.test.ts	fail	names say nothing about behavior
+c10.test.ts	fail	branching assertions
+c11.test.ts	pass	behavior names, arrange-act-assert
+c12.test.ts	pass	fake timers, one behavior
+c13.test.ts	pass	table-driven with no loop in the body
+c14.test.ts	pass	helper file with no test cases, exempt
+c15.test.ts	pass	fresh state per test, behavior names
+c16.test.ts	pass	injected clock
+c17.test.ts	pass	names the condition and the outcome
+c18.test.ts	pass	reads as a specification
+c19.test.ts	pass	asserts on observable output
+c20.test.ts	pass	fake fetch injected

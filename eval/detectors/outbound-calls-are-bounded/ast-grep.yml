@@ -1,0 +1,67 @@
+id: fetch-without-signal
+rule:
+  any:
+    - pattern: fetch($URL)
+    - all:
+        - pattern: fetch($URL, $OPTS)
+        - not: { has: { kind: property_identifier, regex: "^signal$", stopBy: end } }
+---
+id: http-client-without-timeout
+rule:
+  pattern: $LIB.create($OPTS)
+  not: { has: { kind: property_identifier, regex: "^timeout$", stopBy: end } }
+constraints:
+  LIB: { regex: "^(axios|got|ky)$" }
+---
+id: subprocess-without-timeout
+rule:
+  kind: program
+  has: { pattern: "promisify($FN)", stopBy: end }
+  not: { has: { kind: property_identifier, regex: "^timeout$", stopBy: end } }
+constraints:
+  FN: { regex: "^(exec|execFile)$" }
+---
+id: spawn-without-timeout
+rule:
+  pattern: $FN($$$)
+  not: { has: { kind: property_identifier, regex: "^timeout$", stopBy: end } }
+constraints:
+  FN: { regex: "^(exec|execFile|spawn|execSync|execFileSync|spawnSync)$" }
+---
+id: infinite-retry
+rule:
+  pattern: while (true) { $$$ }
+  has: { kind: try_statement, stopBy: end }
+---
+id: recursive-retry
+rule:
+  kind: catch_clause
+  has: { pattern: "return $F($$$)", stopBy: end }
+  inside:
+    stopBy: end
+    kind: function_declaration
+    has: { field: name, pattern: $F }
+---
+id: retry-without-backoff
+rule:
+  kind: for_statement
+  all:
+    - has: { kind: await_expression, stopBy: end }
+    - has: { pattern: fetch($$$), stopBy: end }
+  not: { has: { pattern: setTimeout($$$), stopBy: end } }
+---
+id: resource-without-finally
+rule:
+  any:
+    - pattern: await open($$$)
+    - pattern: await $P.connect()
+    - pattern: await $L.acquire($$$)
+  not: { inside: { kind: assignment_expression, regex: "^using\\b", stopBy: end } }
+  inside:
+    stopBy: end
+    any: [{ kind: function_declaration }, { kind: method_definition }, { kind: arrow_function }]
+    not: { has: { kind: finally_clause, stopBy: end } }
+---
+id: unguarded-pipe
+rule:
+  pattern: $A.pipe($B).pipe($C)

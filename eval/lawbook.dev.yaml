@@ -1,0 +1,480 @@
+version: 1
+llm:
+  maxRequests: 300
+rules:
+  - id: names-reveal-intent
+    description: Every name says what the thing is or does
+    files:
+      - "**/*.{ts,tsx,js,jsx,mjs,cjs,py,go,rs,java,kt,rb,cs,swift,php,scala}"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    standard: |
+      Every name says what the thing is or does without needing a comment. A
+      variable's name says what it holds, a function's name says what it
+      does, and a boolean reads as a question. No name is a vague placeholder
+      such as data, info, item, temp, obj, result, manager, helper, or util,
+      and no name repeats its type or the enclosing class. One word stands
+      for one concept throughout the file: not fetch in one place and
+      retrieve in another for the same operation. Exempt: a loop index in a
+      loop of a few lines, a lambda parameter whose type is obvious from the
+      call, and abbreviations the domain itself uses.
+    fixtures:
+      pass:
+        - corpus/names-reveal-intent/c11.ts
+        - corpus/names-reveal-intent/c12.ts
+        - corpus/names-reveal-intent/c14.ts
+        - corpus/names-reveal-intent/c17.ts
+        - corpus/names-reveal-intent/c19.ts
+      fail:
+        - corpus/names-reveal-intent/c02.ts
+        - corpus/names-reveal-intent/c03.ts
+        - corpus/names-reveal-intent/c04.ts
+        - corpus/names-reveal-intent/c06.ts
+        - corpus/names-reveal-intent/c10.ts
+  - id: functions-do-one-thing
+    description: Every function does one thing at one level of abstraction
+    files:
+      - "**/*.{ts,tsx,js,jsx,mjs,cjs,py,go,rs,java,kt,rb,cs,swift,php,scala}"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    standard: |
+      Every function does one thing, stated by its name, at one level of
+      abstraction. A function that could be split into named steps, that
+      mixes computing a result with formatting or input and output, or whose
+      body falls into sections marked by blank lines or comments, is doing
+      more than one thing. Functions take few parameters, and none takes a
+      boolean flag that selects between two behaviors. Exempt: an entry point
+      whose only job is to call the steps in order.
+    fixtures:
+      pass:
+        - corpus/functions-do-one-thing/c11.ts
+        - corpus/functions-do-one-thing/c12.ts
+        - corpus/functions-do-one-thing/c15.ts
+        - corpus/functions-do-one-thing/c18.ts
+        - corpus/functions-do-one-thing/c19.ts
+      fail:
+        - corpus/functions-do-one-thing/c04.ts
+        - corpus/functions-do-one-thing/c05.ts
+        - corpus/functions-do-one-thing/c07.ts
+        - corpus/functions-do-one-thing/c09.ts
+        - corpus/functions-do-one-thing/c10.ts
+  - id: comments-say-why
+    description: Comments carry what the code cannot
+    files:
+      - "**/*.{ts,tsx,js,jsx,mjs,cjs,py,go,rs,java,kt,rb,cs,swift,php,scala}"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    standard: |
+      Every comment carries something the code cannot say: why a decision
+      was made, a non-obvious invariant, a workaround and its cause, or what
+      a public interface promises its callers. No comment restates what the
+      next line plainly does, no comment contradicts the code it describes,
+      and no code is left commented out. Author, date, and change-history
+      comments belong in version control, not in the file. A file with no
+      comments meets this standard when its code needs none.
+    fixtures:
+      pass:
+        - corpus/comments-say-why/c13.ts
+        - corpus/comments-say-why/c14.ts
+        - corpus/comments-say-why/c16.ts
+        - corpus/comments-say-why/c18.ts
+        - corpus/comments-say-why/c19.ts
+      fail:
+        - corpus/comments-say-why/c02.ts
+        - corpus/comments-say-why/c03.ts
+        - corpus/comments-say-why/c04.ts
+        - corpus/comments-say-why/c05.ts
+        - corpus/comments-say-why/c10.ts
+  - id: no-magic-values
+    description: Literals with meaning are named
+    files:
+      - "**/*.{ts,tsx,js,jsx,mjs,cjs,py,go,rs,java,kt,rb,cs,swift,php,scala}"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    standard: |
+      Every literal whose meaning is not obvious from its context is bound
+      to a named constant or variable that says what it means: timeouts,
+      limits, retry counts, status codes, keys, URLs, and format strings.
+      Exempt: 0, 1, -1, the empty string, and a literal used once where the
+      surrounding name already explains it.
+    fixtures:
+      pass:
+        - corpus/no-magic-values/c13.ts
+        - corpus/no-magic-values/c14.ts
+        - corpus/no-magic-values/c15.ts
+        - corpus/no-magic-values/c16.ts
+        - corpus/no-magic-values/c17.ts
+      fail:
+        - corpus/no-magic-values/c01.ts
+        - corpus/no-magic-values/c02.ts
+        - corpus/no-magic-values/c04.ts
+        - corpus/no-magic-values/c07.ts
+        - corpus/no-magic-values/c10.ts
+  - id: guard-clauses-over-nesting
+    description: The main path reads straight down
+    files:
+      - "**/*.{ts,tsx,js,jsx,mjs,cjs,py,go,rs,java,kt,rb,cs,swift,php,scala}"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    standard: |
+      Preconditions and edge cases return early at the top of a function, so
+      the main path reads straight down without nesting. No code nests more
+      than three levels of blocks inside a function. A boolean expression is
+      simple enough to read aloud; a compound condition that needs thought is
+      given a name by a variable or a function. Exempt: nesting the language
+      forces, such as a match arm inside a loop.
+    fixtures:
+      pass:
+        - corpus/guard-clauses-over-nesting/c11.ts
+        - corpus/guard-clauses-over-nesting/c12.ts
+        - corpus/guard-clauses-over-nesting/c13.ts
+        - corpus/guard-clauses-over-nesting/c17.ts
+        - corpus/guard-clauses-over-nesting/c20.ts
+      fail:
+        - corpus/guard-clauses-over-nesting/c01.ts
+        - corpus/guard-clauses-over-nesting/c02.ts
+        - corpus/guard-clauses-over-nesting/c04.ts
+        - corpus/guard-clauses-over-nesting/c09.ts
+        - corpus/guard-clauses-over-nesting/c10.ts
+  - id: errors-are-handled-not-hidden
+    description: Every failure is handled or passed up with context
+    files:
+      - "**/*.{ts,tsx,js,jsx,mjs,cjs,py,go,rs,java,kt,rb,cs,swift,php,scala}"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    standard: |
+      Every failure is either handled where something can be done about it
+      or passed up with context; none is silently swallowed. No catch block
+      is empty, logs and continues as if nothing happened, or catches a
+      broader kind of error than it can handle. A function that cannot do
+      what its name promises raises or returns an explicit error instead of
+      null, -1, an empty value, or a success code, so callers never have to
+      guess. Error messages name what went wrong and the value that caused
+      it. Exceptions are not used for ordinary control flow. Exempt: a
+      top-level handler whose job is to report every error and exit.
+    fixtures:
+      pass:
+        - corpus/errors-are-handled-not-hidden/c12.ts
+        - corpus/errors-are-handled-not-hidden/c16.ts
+        - corpus/errors-are-handled-not-hidden/c18.ts
+        - corpus/errors-are-handled-not-hidden/c19.ts
+        - corpus/errors-are-handled-not-hidden/c20.ts
+      fail:
+        - corpus/errors-are-handled-not-hidden/c03.ts
+        - corpus/errors-are-handled-not-hidden/c04.ts
+        - corpus/errors-are-handled-not-hidden/c05.ts
+        - corpus/errors-are-handled-not-hidden/c06.ts
+        - corpus/errors-are-handled-not-hidden/c07.ts
+  - id: dependencies-are-injected
+    description: Logic can be tested without the outside world
+    files:
+      - "**/*.{ts,tsx,js,jsx,mjs,cjs,py,go,rs,java,kt,rb,cs,swift,php,scala}"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    standard: |
+      Logic that can be tested without the outside world is kept apart from
+      the code that touches it. A function that computes a result does not
+      also construct or reach for a clock, a random source, an environment
+      variable, a global, a network client, the filesystem, or a database
+      inside its body; those are passed in through parameters or a
+      constructor, so a test can substitute them. Business rules take plain
+      values and return plain values, and input and output happen at the
+      edges that call them. Modules depend on an interface or a function
+      they are given, not on a concrete implementation they instantiate.
+      Exempt: the entry point or composition root that wires the real
+      dependencies together, and a thin adapter whose only job is to call
+      one external API.
+    fixtures:
+      pass:
+        - corpus/dependencies-are-injected/c11.ts
+        - corpus/dependencies-are-injected/c12.ts
+        - corpus/dependencies-are-injected/c14.ts
+        - corpus/dependencies-are-injected/c19.ts
+        - corpus/dependencies-are-injected/c20.ts
+      fail:
+        - corpus/dependencies-are-injected/c01.ts
+        - corpus/dependencies-are-injected/c03.ts
+        - corpus/dependencies-are-injected/c06.ts
+        - corpus/dependencies-are-injected/c07.ts
+        - corpus/dependencies-are-injected/c09.ts
+  - id: no-duplication
+    description: Each piece of knowledge is expressed once
+    files:
+      - "**/*.{ts,tsx,js,jsx,mjs,cjs,py,go,rs,java,kt,rb,cs,swift,php,scala}"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    standard: |
+      Each piece of knowledge in the file is expressed once. No two
+      functions or branches repeat the same sequence of statements with
+      small variations, no validation or conversion is copied instead of
+      called, and no constant is restated in several places. Similar-looking
+      code that encodes different decisions, and would rightly change
+      independently, is not duplication.
+    fixtures:
+      pass:
+        - corpus/no-duplication/c12.ts
+        - corpus/no-duplication/c13.ts
+        - corpus/no-duplication/c15.ts
+        - corpus/no-duplication/c18.ts
+        - corpus/no-duplication/c19.ts
+      fail:
+        - corpus/no-duplication/c04.ts
+        - corpus/no-duplication/c06.ts
+        - corpus/no-duplication/c08.ts
+        - corpus/no-duplication/c09.ts
+        - corpus/no-duplication/c10.ts
+  - id: no-speculative-generality
+    description: The file contains only what the program needs today
+    level: warn
+    files:
+      - "**/*.{ts,tsx,js,jsx,mjs,cjs,py,go,rs,java,kt,rb,cs,swift,php,scala}"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    standard: |
+      The file contains only what the program needs today. No parameter is
+      unused, no abstract class or interface has a single implementation
+      added for a future that has not arrived, no hook or configuration flag
+      is read by nothing, and no code is unreachable or kept in case. An
+      abstraction is justified by two real callers that differ, not by an
+      imagined one.
+    fixtures:
+      pass:
+        - corpus/no-speculative-generality/c11.ts
+        - corpus/no-speculative-generality/c12.ts
+        - corpus/no-speculative-generality/c14.ts
+        - corpus/no-speculative-generality/c16.ts
+        - corpus/no-speculative-generality/c17.ts
+      fail:
+        - corpus/no-speculative-generality/c03.ts
+        - corpus/no-speculative-generality/c06.ts
+        - corpus/no-speculative-generality/c07.ts
+        - corpus/no-speculative-generality/c08.ts
+        - corpus/no-speculative-generality/c09.ts
+  - id: deep-modules
+    description: A small interface over a substantial implementation
+    level: warn
+    files:
+      - "**/*.{ts,tsx,js,jsx,mjs,cjs,py,go,rs,java,kt,rb,cs,swift,php,scala}"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    standard: |
+      Each class or module offers a small, simple interface over a
+      substantial implementation. Its public surface is as small as it can
+      be: internals are not exported, mutable internal state is not returned
+      to callers, and implementation types do not leak into signatures. No
+      public method merely forwards its arguments to another method with the
+      same signature. A caller can use the interface correctly from its
+      signature and doc comment alone, without reading its body. Exempt: a
+      file that defines only plain data types.
+    fixtures:
+      pass:
+        - corpus/deep-modules/c11.ts
+        - corpus/deep-modules/c12.ts
+        - corpus/deep-modules/c13.ts
+        - corpus/deep-modules/c16.ts
+        - corpus/deep-modules/c18.ts
+      fail:
+        - corpus/deep-modules/c03.ts
+        - corpus/deep-modules/c04.ts
+        - corpus/deep-modules/c06.ts
+        - corpus/deep-modules/c07.ts
+        - corpus/deep-modules/c09.ts
+  - id: composition-over-inheritance
+    description: Inheritance only where the subclass is substitutable
+    level: warn
+    files:
+      - "**/*.{ts,tsx,js,jsx,mjs,cjs,py,go,rs,java,kt,rb,cs,swift,php,scala}"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    standard: |
+      Inheritance is used only when the subclass can stand in for its parent
+      everywhere the parent is used. Code is not inherited for reuse alone,
+      hierarchies go no deeper than two levels, and no subclass overrides a
+      method to do nothing or to throw. Behavior that varies is composed from
+      smaller objects or functions passed in. A file with no inheritance
+      meets this standard.
+    fixtures:
+      pass:
+        - corpus/composition-over-inheritance/c13.ts
+        - corpus/composition-over-inheritance/c14.ts
+        - corpus/composition-over-inheritance/c16.ts
+        - corpus/composition-over-inheritance/c17.ts
+        - corpus/composition-over-inheritance/c20.ts
+      fail:
+        - corpus/composition-over-inheritance/c03.ts
+        - corpus/composition-over-inheritance/c06.ts
+        - corpus/composition-over-inheritance/c07.ts
+        - corpus/composition-over-inheritance/c08.ts
+        - corpus/composition-over-inheritance/c10.ts
+  - id: outbound-calls-are-bounded
+    description: Every call that leaves the process has a timeout
+    files:
+      - "**/*.{ts,tsx,js,jsx,mjs,cjs,py,go,rs,java,kt,rb,cs,swift,php,scala}"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    standard: |
+      Every call that leaves the process, to a network, another service, a
+      database, or a subprocess, sets an explicit timeout and has a defined
+      outcome when it fails. Retries are bounded and backed off, never
+      unlimited. Every resource the file opens, such as a connection, file
+      handle, lock, or stream, is released on every path, including the
+      error path. A file that makes no such calls and opens no such resource
+      meets this standard.
+    fixtures:
+      pass:
+        - corpus/outbound-calls-are-bounded/c11.ts
+        - corpus/outbound-calls-are-bounded/c12.ts
+        - corpus/outbound-calls-are-bounded/c16.ts
+        - corpus/outbound-calls-are-bounded/c17.ts
+        - corpus/outbound-calls-are-bounded/c20.ts
+      fail:
+        - corpus/outbound-calls-are-bounded/c01.ts
+        - corpus/outbound-calls-are-bounded/c02.ts
+        - corpus/outbound-calls-are-bounded/c04.ts
+        - corpus/outbound-calls-are-bounded/c05.ts
+        - corpus/outbound-calls-are-bounded/c07.ts
+  - id: tests-describe-behavior
+    description: Every test reads as a specification
+    files:
+      - "**/*.{test,spec}.*"
+      - "**/*_test.*"
+      - "**/{test,tests,spec,__tests__}/**"
+    exclude:
+      - "**/node_modules/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/vendor/**"
+      - "**/migrations/**"
+      - "**/*.generated.*"
+      - "**/*.d.ts"
+    standard: |
+      Every test reads as a specification. Its name states the behavior and
+      the condition, such as "rejects an expired token", not the name of the
+      method under test. Each test checks one behavior, with setup, action,
+      and assertion visible in that order, and asserts on observable
+      outcomes rather than on which internal calls were made. Tests do not
+      depend on each other, on execution order, on the wall clock, on the
+      network, or on sleeping. A test holds no branching or loops that would
+      need a test of their own. Exempt: helper and fixture files that
+      contain no test cases.
+    fixtures:
+      pass:
+        - corpus/tests-describe-behavior/c11.test.ts
+        - corpus/tests-describe-behavior/c12.test.ts
+        - corpus/tests-describe-behavior/c16.test.ts
+        - corpus/tests-describe-behavior/c17.test.ts
+        - corpus/tests-describe-behavior/c20.test.ts
+      fail:
+        - corpus/tests-describe-behavior/c04.test.ts
+        - corpus/tests-describe-behavior/c06.test.ts
+        - corpus/tests-describe-behavior/c07.test.ts
+        - corpus/tests-describe-behavior/c08.test.ts
+        - corpus/tests-describe-behavior/c09.test.ts

@@ -1,0 +1,22 @@
+id: override-throws-or-empty
+rule:
+  kind: method_definition
+  all:
+    - has: { kind: override_modifier }
+    - has:
+        field: body
+        any:
+          - not: { has: { nthChild: 1 } }
+          - all:
+              - has: { kind: throw_statement }
+              - not: { has: { nthChild: 2 } }
+---
+id: extends-collection
+rule:
+  kind: extends_clause
+  has: { field: value, regex: "^(Array|Map|Set)$" }
+---
+id: extends-for-reuse
+rule:
+  kind: extends_clause
+  has: { field: value, regex: "(Helpers?|Utils?|Base\\w*)$" }

@@ -1,0 +1,40 @@
+id: ambient-dependency
+rule:
+  any:
+    - pattern: Date.now()
+    - pattern: new Date()
+    - pattern: Math.random()
+    - pattern: crypto.randomUUID()
+    - pattern: process.env.$NAME
+    - pattern: readFileSync($$$)
+    - pattern: fetch($$$)
+  inside:
+    stopBy: end
+    any:
+      - kind: function_declaration
+      - kind: method_definition
+      - kind: arrow_function
+        inside:
+          {
+            stopBy: end,
+            any:
+              [{ kind: function_declaration }, { kind: method_definition }, { kind: class_body }],
+          }
+      - kind: arrow_function
+        inside: { kind: variable_declarator }
+  not:
+    inside: { kind: formal_parameters, stopBy: end }
+---
+id: constructs-concrete-dependency
+rule:
+  pattern: new $C($$$)
+  inside:
+    stopBy: end
+    any: [{ kind: class_body }, { kind: function_declaration }]
+constraints:
+  C: { regex: "(Client|Repo|Repository|Mailer|Service|Gateway|Store)$" }
+---
+id: imports-global-connection
+rule:
+  kind: import_specifier
+  regex: "^(db|redis|prisma|knex|pool|client)$"

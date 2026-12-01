@@ -1,0 +1,20 @@
+c01.ts	fail	process, data, result, temp, item are placeholders
+c02.ts	fail	single letters throughout a non-trivial function
+c03.ts	fail	Manager and Helper class names, handle and doIt methods
+c04.ts	fail	booleans named check and flag do not read as questions
+c05.ts	fail	fetch, retrieve, get, load for the same operation
+c06.ts	fail	names repeat their types
+c07.ts	fail	abbreviations the domain does not use
+c08.ts	fail	isValid returns a string; getUsers deletes users
+c09.ts	fail	members repeat the class name
+c10.ts	fail	handle, obj, info, stuff, x are vague
+c11.ts	pass	names say what they hold
+c12.ts	pass	loop index in a short loop, exempt
+c13.ts	pass	lambda parameter obvious from the call, exempt
+c14.ts	pass	url, html, utf8, id are domain abbreviations
+c15.ts	pass	booleans read as questions
+c16.ts	pass	one verb for one operation
+c17.ts	pass	x, y, v, a, b are the vector domain's names
+c18.ts	pass	class and method names say what they do
+c19.ts	pass	counts and ticket say what they hold
+c20.ts	pass	constants say what they mean

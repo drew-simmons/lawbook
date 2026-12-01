@@ -1,0 +1,42 @@
+id: test-name-is-identifier
+rule:
+  pattern: $T($NAME, $$$)
+constraints:
+  T: { regex: "^(it|test)$" }
+  NAME:
+    { kind: string, regex: "^[\"'](test\\d*|works|it works|[a-z]+[A-Z][A-Za-z0-9]*( \\d+)?)[\"']$" }
+---
+id: real-clock-in-test
+rule:
+  any: [{ pattern: Date.now() }, { pattern: new Date() }, { pattern: "setTimeout($$$)" }]
+  inside: { pattern: "$T($NAME, $$$)", stopBy: end }
+  not: { inside: { kind: call_expression, regex: "^vi\\.", stopBy: end } }
+---
+id: loop-in-test
+rule:
+  any: [{ kind: for_statement }, { kind: for_in_statement }, { kind: while_statement }]
+  inside: { pattern: "$T($NAME, $$$)", stopBy: end }
+---
+id: real-url-in-test
+rule:
+  kind: string
+  regex: '^["'']https?://'
+  inside:
+    pattern: "$T($NAME, $$$)"
+    stopBy: end
+    not: { has: { kind: identifier, regex: "(?i)fake|mock|stub", stopBy: end } }
+---
+id: shared-module-state
+rule:
+  kind: lexical_declaration
+  inside: { kind: program }
+  has: { kind: variable_declarator, has: { kind: new_expression } }
+---
+id: spies-on-internals
+rule:
+  pattern: vi.spyOn($M, $$$)
+  inside:
+    kind: program
+    stopBy: end
+    has:
+      { kind: import_statement, has: { kind: namespace_import, has: { pattern: $M }, stopBy: end } }

@@ -1,0 +1,20 @@
+c01.ts	fail	two formatters repeat the same statements
+c02.ts	fail	validation copied between handlers
+c03.ts	fail	tax rate restated three times
+c04.ts	fail	both branches repeat the same sequence
+c05.ts	fail	cents conversion copied three times
+c06.ts	fail	fetch wrapper copied three times
+c07.ts	fail	status labels restated in two switches
+c08.ts	fail	slug pattern restated three times
+c09.ts	fail	date formatting copied
+c10.ts	fail	summing loop copied with one field changed
+c11.ts	pass	shared helpers
+c12.ts	pass	look alike but encode different pricing decisions
+c13.ts	pass	one function
+c14.ts	pass	similar validators for different rules that change independently
+c15.ts	pass	constant named once
+c16.ts	pass	labels in one table
+c17.ts	pass	one generic helper
+c18.ts	pass	one function
+c19.ts	pass	different predicates
+c20.ts	pass	one wrapper, three thin callers

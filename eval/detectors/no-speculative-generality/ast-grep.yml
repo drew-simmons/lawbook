@@ -1,0 +1,22 @@
+id: dead-flag
+rule:
+  pattern: if ($F) { $$$ }
+  inside:
+    kind: program
+    stopBy: end
+    has: { pattern: const $F = false }
+---
+id: single-literal-union
+rule:
+  kind: type_alias_declaration
+  has: { field: value, kind: literal_type }
+---
+id: single-implementation-interface
+rule:
+  kind: interface_declaration
+  has: { field: name, regex: "^I[A-Z]" }
+---
+id: abstract-factory
+rule:
+  kind: abstract_class_declaration
+  has: { field: name, regex: "(Factory|Base\\w*)$" }

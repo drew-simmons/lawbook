@@ -1,0 +1,1373 @@
+{
+  "rules": [
+    {
+      "id": "names-reveal-intent",
+      "cases": [
+        {
+          "path": "corpus/names-reveal-intent/c13.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.94
+          },
+          "reason": "In corpus/names-reveal-intent/c13.ts, `emailsOfActiveUsers` says what the function returns, `users` names the input list, and the only short name is the lambda parameter `u`, which the standard exempts. No vague placeholders, type-repeating names, or inconsistent terms appear."
+        },
+        {
+          "path": "corpus/names-reveal-intent/c15.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.9
+          },
+          "reason": "In corpus/names-reveal-intent/c15.ts, `shouldShowBanner` reads as a question, `isFreePlan` and `wasDismissedRecently` are clear booleans, and `snoozeMs` states its unit. No name is a banned placeholder or repeats its type, so the file meets the standard."
+        },
+        {
+          "path": "corpus/names-reveal-intent/c16.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.92
+          },
+          "reason": "Every name says what it does: `makeApi`, `getJson`, `getUser`, `getOrder`, `getInvoice`, `baseUrl`, `path`, and `id`. There are no vague placeholders, no type-repeating names, and `get` is used consistently for fetch operations, so the file meets the standard."
+        },
+        {
+          "path": "corpus/names-reveal-intent/c18.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.85
+          },
+          "reason": "Every name says what it holds or does: `send`, `remindOverdue`, `customerEmail`, `daysLate`, and `to`/`subject`. None is a banned placeholder, and none repeats the class name. The only weak spot is the field `number` in c18.ts, which is vaguer than `invoiceNumber` would be."
+        },
+        {
+          "path": "corpus/names-reveal-intent/c20.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.93
+          },
+          "reason": "Every name in corpus/names-reveal-intent/c20.ts says what it holds or does: `MAX_UPLOAD_BYTES`, `ALLOWED_IMAGE_TYPES`, and `canUpload(file)`, which reads as a question. No vague placeholders or type-repeating names appear, so the file meets the standard."
+        },
+        {
+          "path": "corpus/names-reveal-intent/c01.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.02
+          },
+          "reason": "The file uses several names the standard lists as placeholders: `data` in `process(data: ...)`, `result` in `let result = 0;`, `temp` in `const temp = item.price * item.qty;`, and `item` in `for (const item of data)`. The function name `process` also does not say it computes a total."
+        },
+        {
+          "path": "corpus/names-reveal-intent/c05.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "In c05.ts the same read operation gets four verbs: `fetchUser`, `retrieveOrder`, `getInvoice`, and `loadShipment` all call `read(...)`. The standard says \"not fetch in one place and retrieve in another for the same operation,\" so this breaks the one-word-one-concept rule. The other names (`read`, `makeApi`, `base`, `path`) are fine."
+        },
+        {
+          "path": "corpus/names-reveal-intent/c07.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "In corpus/names-reveal-intent/c07.ts the names are heavily abbreviated and do not say what they hold: `cstmr`, `lns`, `prc`, `q`, `dscPct`, `sbttl`, `dsc`, `ttl`, and `amt` (in `calcTtlAmt`). The standard exempts only abbreviations the domain itself uses, and these are not that."
+        },
+        {
+          "path": "corpus/names-reveal-intent/c08.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.07
+          },
+          "reason": "In corpus/names-reveal-intent/c08.ts, `isValid` returns a normalized string, not a boolean, so the name misstates what it does. `getUsers` deletes inactive entries from `store` and returns a count, but the name says only that it gets users, which hides the mutation."
+        },
+        {
+          "path": "corpus/names-reveal-intent/c09.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          },
+          "reason": "In corpus/names-reveal-intent/c09.ts the names repeat the enclosing class: the fields `orderId`, `orderItems`, and `orderStatus` and the methods `orderShip()` and `orderIsShipped()` all carry the \"order\" prefix from `class Order`. The standard forbids names that repeat the enclosing class, so the file likely fails, though the names are otherwise clear."
+        }
+      ]
+    },
+    {
+      "id": "functions-do-one-thing",
+      "cases": [
+        {
+          "path": "corpus/functions-do-one-thing/c13.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "reason": "Both functions in corpus/functions-do-one-thing/c13.ts are one-line bodies with one clear job each: `clamp` returns `Math.min(max, Math.max(min, value))`, and `lerp` returns `from + (to - from) * clamp(t, 0, 1)`. Each takes three numeric parameters, none is a boolean flag, and neither mixes I/O or formatting with computation."
+        },
+        {
+          "path": "corpus/functions-do-one-thing/c14.ts",
+          "expected": "pass",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.3
+          },
+          "reason": "In c14.ts, `formatBytes` has one parameter and no boolean flag, but its loop (`while (value >= 1024 && unit < UNITS.length - 1)`) computes the scaled value and unit, and the final `return` line formats it with `toFixed` and the unit label. That mixes computing with formatting, and the scaling step could be a named helper, so the standard is likely not met."
+        },
+        {
+          "path": "corpus/functions-do-one-thing/c16.ts",
+          "expected": "pass",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          },
+          "reason": "In corpus/functions-do-one-thing/c16.ts, `splitCsvLine` takes one parameter and has no blank-line sections, but one loop handles quote toggling, escaped quotes, separator splitting, and cell accumulation. Those could be named steps, so the function likely does more than one thing."
+        },
+        {
+          "path": "corpus/functions-do-one-thing/c17.ts",
+          "expected": "pass",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.25
+          },
+          "reason": "In c17.ts, `paginate` sorts, computes the page offset, and slices in three inline steps: `const ordered = [...items].sort(...)`, `const start = (query.page - 1) * query.perPage;`, then `return ordered.slice(...)`. Those could be named helpers, so the function is doing more than one thing. It has three parameters and no boolean flag, and its body has no blank lines or comments, so the failure is the split into steps rather than the parameters."
+        },
+        {
+          "path": "corpus/functions-do-one-thing/c20.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "reason": "In corpus/functions-do-one-thing/c20.ts, `button` has a single parameter (`overrides`, not a boolean) and a one-line body, `return { ...DEFAULT_BUTTON, ...overrides };`, that only merges defaults with overrides. It does one thing, has no I/O, and has no sections, so it meets the standard."
+        },
+        {
+          "path": "corpus/functions-do-one-thing/c01.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "`reportSales` in c01.ts mixes computing the totals (lines 2-6) with console output (lines 4-8, 7-9), and its body has distinct aggregate, sort, and print steps that could be split into named functions. It fails the standard."
+        },
+        {
+          "path": "corpus/functions-do-one-thing/c02.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "`renderList(items: string[], compact: boolean)` in c02.ts takes a boolean flag that selects between two behaviors (`if (compact) { return items.join(\", \"); }`), which the standard forbids. The function also mixes formatting into one body with two output styles."
+        },
+        {
+          "path": "corpus/functions-do-one-thing/c03.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "In c03.ts, registerUser mixes validation, saving, and sending email, and its body is split into sections marked by comments (\"// validate\", \"// save\", \"// welcome email\"). It builds the email strings inline rather than calling named steps, so the entry-point exemption does not apply."
+        },
+        {
+          "path": "corpus/functions-do-one-thing/c06.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "In c06.ts, `validateEmail` does more than its name says. It normalizes input, checks the format, and, when valid, writes to the store with `await store.saveContact(email);` and `await store.incrementCounter(\"contacts\");`. That mixes a computed result with persistence I/O and could be split into named steps, which the standard forbids. The two parameters and the lack of a boolean flag are acceptable, but the mixed responsibilities fail the standard."
+        },
+        {
+          "path": "corpus/functions-do-one-thing/c08.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "In c08.ts, `wordStats` parses argv, reads the file, counts words, sorts, and prints in one body, with blank lines separating the sections (\"const text = readFileSync(...)\" through \"console.log\"). It mixes computation with input and output and could be split into named steps, so it fails the one-thing standard. It takes no boolean flag, but the mixing alone is enough to fail."
+        }
+      ]
+    },
+    {
+      "id": "comments-say-why",
+      "cases": [
+        {
+          "path": "corpus/comments-say-why/c11.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.97
+          },
+          "reason": "corpus/comments-say-why/c11.ts contains no comments, and its `countVowels` function is simple enough to need none, so the file meets the standard."
+        },
+        {
+          "path": "corpus/comments-say-why/c12.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "reason": "The only comment in corpus/comments-say-why/c12.ts explains a workaround and its cause: \"Safari before 17 rejects \"2024-01-02 10:00:00\" without the \"T\"; see https://bugs.webkit.org/show_bug.cgi?id=231210.\" It does not restate the code, no code is commented out, and nothing contradicts the code."
+        },
+        {
+          "path": "corpus/comments-say-why/c15.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.93
+          },
+          "reason": "The only comment, \"npm strips \"+build\" before it ever reaches us,\" explains why build metadata is excluded, which the code cannot say. It matches the regex, which allows an optional pre-release and no \"+\" suffix, and no code is commented out."
+        },
+        {
+          "path": "corpus/comments-say-why/c17.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.93
+          },
+          "reason": "The file contains no comments at all, and its short, self-explanatory functions (`distance`, `centroid`) need none, so it meets the standard's rule that a file with no comments passes when its code needs none."
+        },
+        {
+          "path": "corpus/comments-say-why/c20.ts",
+          "expected": "pass",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.4
+          },
+          "reason": "The one comment in corpus/comments-say-why/c20.ts, \"@ts-expect-error yaml's types say parse returns any, but our lint config bans implicit any here\", gives a cause, so it is the kind of why-comment the standard allows. But the stated reason looks wrong: the line already has an explicit type annotation, so there is no TypeScript error for the directive to suppress, and a lint ban is not something @ts-expect-error can silence. The comment therefore misdescribes the code."
+        },
+        {
+          "path": "corpus/comments-say-why/c01.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.02
+          },
+          "reason": "Every comment in corpus/comments-say-why/c01.ts restates the next line, for example line 2 \"// start the count at zero\" above \"let count = 0;\" and \"// increment the count\" above \"count += 1;\". None gives a reason, invariant, or interface promise, so the file fails the standard."
+        },
+        {
+          "path": "corpus/comments-say-why/c06.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "Both function comments restate the code, for example \"// This function adds two numbers together\" above `add`, which the standard prohibits. The banner lines (\"// ===... HELPERS ===\") carry no information the code cannot say either."
+        },
+        {
+          "path": "corpus/comments-say-why/c07.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "Line 5 leaves code commented out: `// .replace(/[̀-ͯ]/g, \"\")`, and lines 11-13 hold a whole commented-out `unslugify` function. The standard forbids commented-out code, so the file fails regardless of its other comments."
+        },
+        {
+          "path": "corpus/comments-say-why/c08.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "The comment on line 3, \"Retry up to 3 times, waiting one second between attempts,\" contradicts the code: MAX_ATTEMPTS is 5 and the delay is `2 ** attempt * 100` milliseconds (100 to 1600 ms, exponential). The comment also only restates the code rather than giving a reason, so the file fails the standard."
+        },
+        {
+          "path": "corpus/comments-say-why/c09.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "In corpus/comments-say-why/c09.ts every comment restates the line below it, for example \"// split the string on commas\" above `raw.split(\",\")` and \"// lowercase each tag\" above `trimmed.map((part) => part.toLowerCase())`. None gives a reason, invariant, or interface promise, so the file fails the standard."
+        }
+      ]
+    },
+    {
+      "id": "no-magic-values",
+      "cases": [
+        {
+          "path": "corpus/no-magic-values/c11.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "reason": "The only non-exempt literals are bound to names: `SESSION_TTL_MS = 30 * 60 * 1000`, `MAX_ATTEMPTS = 5`, and `TOO_MANY_REQUESTS = 429` in c11.ts. The remaining `1` in `attempt = 1` and `attempt += 1` is exempt."
+        },
+        {
+          "path": "corpus/no-magic-values/c12.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.93
+          },
+          "reason": "The only literals in corpus/no-magic-values/c12.ts are 0, 1, -1, the empty string \"\", and the space in name.split(\" \"). The exempt values cover 0, 1, -1, and \"\", and the space is obvious from the split call, so no literal needs a named constant."
+        },
+        {
+          "path": "corpus/no-magic-values/c18.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.82
+          },
+          "reason": "In corpus/no-magic-values/c18.ts, the only literals are padStart(2, \"0\"), the \":\" separator, and the 0 exempt padding character. The width 2 repeats but is explained by the names hours, minutes, and clockTime, and \":\" is the obvious clock separator, so no unexplained magic value remains."
+        },
+        {
+          "path": "corpus/no-magic-values/c19.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.85
+          },
+          "reason": "In corpus/no-magic-values/c19.ts, each literal sits under a descriptive key in the named constant `httpDefaults` (e.g. `timeoutMs: 5000`, `retries: 3`, `backoffMs: 200`, `userAgent: \"acme-sync/2\"`), so the names say what each value means. The file is a defaults definition, so these values are the named bindings the standard asks for."
+        },
+        {
+          "path": "corpus/no-magic-values/c20.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.93
+          },
+          "reason": "In corpus/no-magic-values/c20.ts the only literals are the exponent 2 in `radius ** 2` and the divisor 2 in `(a + b) / 2`, which are obvious from context (squaring and averaging) and fall under the exempt cases. `Math.PI` is already a named constant, so nothing in the file breaks the standard."
+        },
+        {
+          "path": "corpus/no-magic-values/c03.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "The GitHub base URL is written inline in two template literals (line 2: `https://api.github.example.com/v3/repos/${owner}/${name}` and line 8), not bound to a named constant. The `application/vnd.github+json` header value on line 3 is also an unnamed literal whose meaning is not obvious from context."
+        },
+        {
+          "path": "corpus/no-magic-values/c05.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "The storage key literal \"acme.v3.session\" appears on lines 2, 6, and 10 of corpus/no-magic-values/c05.ts. A storage key is one of the listed value types that must be bound to a named constant, and it is used three times, so the single-use exemption does not apply."
+        },
+        {
+          "path": "corpus/no-magic-values/c06.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.07
+          },
+          "reason": "In corpus/no-magic-values/c06.ts, the format strings \"yyyy-MM-dd HH:mm:ss xxx\" (auditLine) and \"yyyyMMdd'T'HHmm\" (exportName) are inline and not bound to named constants, and the \"export-\" and \".csv\" fragments are also unnamed. The function names do not explain these patterns, so the \"used once\" exemption does not apply."
+        },
+        {
+          "path": "corpus/no-magic-values/c08.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "In corpus/no-magic-values/c08.ts, line 2 uses the bare limits `280` and `277` with no named constant. Neither is exempt, and the name `preview` does not explain them. The `\"...\"` on line 2 is also an unnamed literal."
+        },
+        {
+          "path": "corpus/no-magic-values/c09.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "In corpus/no-magic-values/c09.ts, `return user.role === 3 || (user.role === 2 && ownerId === userId);` uses bare role values 3 and 2. Nothing in the name `role` says what 3 or 2 mean, and neither is exempt (only 0, 1, -1, and the empty string are), so the standard is not met."
+        }
+      ]
+    },
+    {
+      "id": "guard-clauses-over-nesting",
+      "cases": [
+        {
+          "path": "corpus/guard-clauses-over-nesting/c14.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.85
+          },
+          "reason": "In corpus/guard-clauses-over-nesting/c14.ts, `sumGrid` nests only two `for...of` loops, within the three-level limit, and has no compound conditions. `transpose` handles its empty-grid edge case inline with `grid[0]?.length ?? 0` rather than an early return, which is a minor gap but leaves no nesting or compound-condition problem."
+        },
+        {
+          "path": "corpus/guard-clauses-over-nesting/c15.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.93
+          },
+          "reason": "In corpus/guard-clauses-over-nesting/c15.ts, every edge case exits early: `if (action.type === \"reset\") { return 0; }`, `if (action.type === \"noop\") { return state; }`, and `if (action.amount < 0) { throw ... }`, leaving `return state + action.amount;` as the straight main path. No block nests deeper than one level and each condition is a simple comparison."
+        },
+        {
+          "path": "corpus/guard-clauses-over-nesting/c16.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.8
+          },
+          "reason": "Nesting stays at two block levels (function, try, if), under the three-level limit, and the only condition is a simple `parsed.theme === undefined` check. The `if` returns early and the main path follows, though the second return is redundant and the `try` wraps the whole body rather than guarding it first, so this is not a textbook guard-clause layout."
+        },
+        {
+          "path": "corpus/guard-clauses-over-nesting/c18.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "reason": "Each method is flat: `add` opens with a guard, `if (qty <= 0) { throw ... }`, and `remove` returns early at `if (have < qty) { return false; }`. No block nests deeper than one level, and every condition is a simple comparison."
+        },
+        {
+          "path": "corpus/guard-clauses-over-nesting/c19.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.9
+          },
+          "reason": "The base case returns early at the top: `if (node.name === target) { return [node.name]; }`. The deepest nesting is two blocks (`for` containing `if`), and every condition is a simple comparison or truthiness check, so the file meets the standard."
+        },
+        {
+          "path": "corpus/guard-clauses-over-nesting/c03.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "In corpus/guard-clauses-over-nesting/c03.ts, `canView` puts every precondition into one compound `if` with no early return: `!account.suspended` is buried in the middle of the condition instead of returning first. The condition also nests `||` and `&&` across several lines (`(account.role === \"admin\" || ... || account.teamIds.includes(doc.teamId))` and the `sharedWith`/`shareExpires` clause) without a named variable or helper. Nesting depth is shallow, but these two points break the standard."
+        },
+        {
+          "path": "corpus/guard-clauses-over-nesting/c05.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.08
+          },
+          "reason": "In c05.ts the precondition is not guarded at the top: the whole main path sits inside `if (line !== undefined) {` and the null case is handled in a trailing `} else { return null; }`. The standard calls for an early `return null` before the main path, so the file does not meet it. Nesting depth stays within three levels and there are no compound conditions, so those parts are fine."
+        },
+        {
+          "path": "corpus/guard-clauses-over-nesting/c06.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "reason": "In c06.ts, `shouldRetry` puts all three checks in one unnamed compound condition: `if (!(policy.enabled && !(attempt.region === \"eu\" || attempt.legacy)) || (attempt.count > policy.max && !force) || (attempt.status >= 500 && attempt.status !== 501 && !attempt.idempotent))`. The standard requires such a condition to be named by a variable or function, and this one is not readable at a glance, so the file does not meet it."
+        },
+        {
+          "path": "corpus/guard-clauses-over-nesting/c07.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "In `c07.ts`, `if (mod.enabled) {` and `if (part.deprecated) {` wrap the main work instead of returning early, and the `callers.forEach` callback sits four block levels deep (if, callback, if, callback). That breaks both the guard-clause rule and the three-level nesting limit."
+        },
+        {
+          "path": "corpus/guard-clauses-over-nesting/c08.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "In c08.ts, `syncAccounts` nests `try` → `if (res.ok)` → `for` → `if (account.dirty)` → `if (account.remoteVersion > account.localVersion)`, which is five block levels inside the function, past the three-level limit. The failure case is also handled in an `else` branch at the bottom rather than returned early at the top."
+        }
+      ]
+    },
+    {
+      "id": "errors-are-handled-not-hidden",
+      "cases": [
+        {
+          "path": "corpus/errors-are-handled-not-hidden/c11.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.8
+          },
+          "reason": "In c11.ts, the catch never swallows silently: non-ENOENT errors are rethrown as `cannot read cache file ${path}` with `{ cause: error }`, which names the value and keeps context. The one soft spot is `return undefined` on ENOENT, a typed absence rather than a hidden failure, so it is a judgment call rather than a clear violation."
+        },
+        {
+          "path": "corpus/errors-are-handled-not-hidden/c13.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.93
+          },
+          "reason": "In corpus/errors-are-handled-not-hidden/c13.ts, the only catch block reports every error with `console.error(error instanceof Error ? error.message : String(error))` and sets `process.exitCode = 2`, so nothing is swallowed. It is a top-level handler whose job is to report and exit, which the standard exempts."
+        },
+        {
+          "path": "corpus/errors-are-handled-not-hidden/c14.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.85
+          },
+          "reason": "In c14.ts, failures are returned as explicit `{ ok: false, error }` results with no catch block, and each message names the bad value (`got \"${value}\"`, `got ${port}`). The one gap is that `Number.parseInt` accepts partial input such as \"12abc\" or \"3.7\" without error, so a malformed value can pass silently."
+        },
+        {
+          "path": "corpus/errors-are-handled-not-hidden/c15.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.6
+          },
+          "reason": "In corpus/errors-are-handled-not-hidden/c15.ts, there are no catch blocks, no null, -1, or empty returns, and no swallowed errors; `await store.put(...)` and `await store.invalidate(...)` simply propagate. However, the function adds no context to those failures (no slug or key in the message, no note that the put succeeded before invalidate failed), so the \"passed up with context\" requirement is only weakly met."
+        },
+        {
+          "path": "corpus/errors-are-handled-not-hidden/c17.ts",
+          "expected": "pass",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.45
+          },
+          "reason": "The final error is passed up with context (`throw new Error(\\`task failed after ${attempts} attempts\\`, { cause: lastError })`), but the bare `catch (error)` retries every error type, including ones no retry can fix, and overwrites earlier errors so only the last one survives. The `attempts` of 0 case also throws with an undefined cause."
+        },
+        {
+          "path": "corpus/errors-are-handled-not-hidden/c01.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.02
+          },
+          "reason": "In corpus/errors-are-handled-not-hidden/c01.ts, `saveDraft` wraps `writeFileSync` in `try { ... } catch {}`, an empty catch that silently swallows any write failure with no logging, rethrow, or error returned to the caller. The standard forbids empty catch blocks, so the file does not meet it."
+        },
+        {
+          "path": "corpus/errors-are-handled-not-hidden/c02.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.02
+          },
+          "reason": "In c02.ts the catch block at line 6 (`console.error(error);`) logs and continues, and `loadProfile` then returns a fabricated default profile (`{ id, name: \"\", plan: \"free\" }`) as if the load succeeded. Callers cannot tell a failed fetch from a real free-plan user, and the function catches every error rather than handling a specific one. This violates the standard."
+        },
+        {
+          "path": "corpus/errors-are-handled-not-hidden/c08.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.02
+          },
+          "reason": "In corpus/errors-are-handled-not-hidden/c08.ts, the chain ends in `.catch(() => {});`, an empty catch that silently swallows every failure from `send` and `flush`. The function also returns `void`, so callers never learn that tracking failed."
+        },
+        {
+          "path": "corpus/errors-are-handled-not-hidden/c09.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.02
+          },
+          "reason": "In c09.ts, line 7 is a bare `catch {` that returns default config values for every failure (missing file, invalid JSON, failed validation), so errors are silently swallowed. The function also never raises or returns an explicit error, so callers cannot tell a real config from the fallback."
+        },
+        {
+          "path": "corpus/errors-are-handled-not-hidden/c10.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.02
+          },
+          "reason": "The callback ignores the read error in `readFile(path, \"utf8\", (err, text) => {` (line 4), and `JSON.parse(text ?? \"{}\")` on line 5 turns a failed read into an empty manifest. That silently swallows the failure and returns a fake success, which the standard forbids."
+        }
+      ]
+    },
+    {
+      "id": "dependencies-are-injected",
+      "cases": [
+        {
+          "path": "corpus/dependencies-are-injected/c13.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.65
+          },
+          "reason": "In c13.ts, `fetchUsdRates` calls the global `fetch` and `AbortSignal.timeout` directly inside its body, with a hardcoded `RATES_URL`, so no client is injected. The function does no business computation, though. It only calls one external API, checks `response.ok`, and unwraps `.rates`, which fits the \"thin adapter whose only job is to call one external API\" exemption."
+        },
+        {
+          "path": "corpus/dependencies-are-injected/c15.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.96
+          },
+          "reason": "In corpus/dependencies-are-injected/c15.ts, `shippingCost` takes plain values (`weightKg`, `zone`, `fuelSurcharge`) and returns a number. Its body reads no clock, random source, environment, global, network, filesystem, or database, so it meets the standard."
+        },
+        {
+          "path": "corpus/dependencies-are-injected/c16.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.96
+          },
+          "reason": "`ageInYears(birthDate: Date, today: Date)` in c16.ts takes the current date as a parameter instead of reading the clock, and its body only computes from those values. It has no clock, random source, environment, I/O, or concrete dependency inside, so it meets the standard."
+        },
+        {
+          "path": "corpus/dependencies-are-injected/c17.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.85
+          },
+          "reason": "In c17.ts, `readEnv` takes its environment as a parameter, `source: NodeJS.ProcessEnv = process.env`, so tests can pass a plain object instead of the real environment. The function only maps environment keys to an `Env` object, which is a thin adapter, and that is the exempt case. The default argument touches `process.env` only when the caller omits the argument."
+        },
+        {
+          "path": "corpus/dependencies-are-injected/c18.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.96
+          },
+          "reason": "In corpus/dependencies-are-injected/c18.ts, both `pickWinner` and `shuffle` take their randomness as a `random: () => number` parameter and do no clock, environment, I/O, or global access, so a test can substitute the source. The file meets the standard."
+        },
+        {
+          "path": "corpus/dependencies-are-injected/c02.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "reason": "In corpus/dependencies-are-injected/c02.ts, `pickWinner` calls `Math.random()` inside its body (`return eligible[Math.floor(Math.random() * eligible.length)];`) instead of receiving a random source as a parameter. The function is a business rule, not a composition root or thin adapter, so the exemptions do not apply and the file fails the standard."
+        },
+        {
+          "path": "corpus/dependencies-are-injected/c04.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "In c04.ts, `charge` builds its own dependency inside the method body: `const stripe = new StripeClient(process.env.STRIPE_KEY ?? \"\");` and reads the environment there too. The client is not passed in through a parameter or constructor, so the method cannot be tested without the real Stripe client and environment."
+        },
+        {
+          "path": "corpus/dependencies-are-injected/c05.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "In corpus/dependencies-are-injected/c05.ts, the business rule `salesTax` reads the filesystem inside its body: `const table = JSON.parse(readFileSync(\"./data/tax-rates.json\", \"utf8\"))`. The rate table should be passed in as a parameter so a test can substitute it. The file is not an entry point or a thin adapter, so the exemption does not apply."
+        },
+        {
+          "path": "corpus/dependencies-are-injected/c08.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "In c08.ts, `OrderService` builds its own dependencies in field initializers: `private readonly repo = new PostgresOrderRepo();` and `private readonly mailer = new SmtpMailer(\"smtp.internal\", 25);`. The cancellation rule in `cancel()` therefore cannot be tested without a real Postgres and SMTP server. The class is not an entry point or a thin adapter, so neither exemption applies."
+        },
+        {
+          "path": "corpus/dependencies-are-injected/c10.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "In corpus/dependencies-are-injected/c10.ts, openTicket reads the random source and clock inside its body: \"id: crypto.randomUUID()\" and \"openedAt: new Date().toISOString()\". The standard forbids this for computed logic, and the function is not an exempt entry point or thin adapter, so the file does not meet the standard."
+        }
+      ]
+    },
+    {
+      "id": "no-duplication",
+      "cases": [
+        {
+          "path": "corpus/no-duplication/c11.ts",
+          "expected": "pass",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.45
+          },
+          "reason": "`identity` and `isoDay` are factored out and called, so the name and date logic is not copied. But `formatCustomer` and `formatEmployee` are two one-line functions that differ only by the wording \"employed\", and both restate the pattern `${identity(person)} ... since ${isoDay(person.joined)}`, which is a mild case of the duplication the standard forbids."
+        },
+        {
+          "path": "corpus/no-duplication/c14.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.85
+          },
+          "reason": "The two functions in corpus/no-duplication/c14.ts use similar regexes, but they encode different rules: `isUsername` allows underscores and 3–20 characters, while `isTeamHandle` allows hyphens and 2–39 characters. Those rules would change independently, so this is not duplication. The shared leading `^[a-z]` fragment is the only overlap, which is minor."
+        },
+        {
+          "path": "corpus/no-duplication/c16.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "reason": "In corpus/no-duplication/c16.ts, the labels live once in `LABELS`, and `statusBadge` calls `statusLabel(status)` instead of repeating the lookup. No sequence of statements is copied and no constant is restated."
+        },
+        {
+          "path": "corpus/no-duplication/c17.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.85
+          },
+          "reason": "The shared loop lives once in `sumBy`, and both `totalPrice` and `totalWeight` call it rather than repeating the reduce. Their lambdas (`item.price * item.qty` and `item.weight * item.qty`) are similar but encode different quantities that would change independently, which the standard excludes from duplication."
+        },
+        {
+          "path": "corpus/no-duplication/c20.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.92
+          },
+          "reason": "In corpus/no-duplication/c20.ts the timeout is defined once as TIMEOUT_MS, the fetch and status-check logic lives only in getJson, and the three exports just call it with different paths. The only repetition is the `/api/<resource>/${id}` pattern in the three one-line exports, which is trivial and not a copied validation or branch."
+        },
+        {
+          "path": "corpus/no-duplication/c01.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "reason": "`formatCustomer` and `formatEmployee` in corpus/no-duplication/c01.ts repeat the same three lines for name, since, and email (e.g. `const name = \\`${person.first.trim()} ${person.last.trim()}\\`;`). Only the final template string differs (\"since\" vs \"employed since\"), so the normalization logic should be extracted and called once."
+        },
+        {
+          "path": "corpus/no-duplication/c02.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.02
+          },
+          "reason": "`createAccount` and `changePassword` have identical validation bodies: the email regex `/^[^@\\s]+@[^@\\s]+$/`, the `shorter than 12 characters` check, and the digit check are each written out twice. The validation rules are knowledge that should be expressed once and called from both functions."
+        },
+        {
+          "path": "corpus/no-duplication/c03.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.12
+          },
+          "reason": "The tax rate is restated: `lineTotal` and `shippingTotal` both multiply by `1.0825`, and `taxOnly` restates the same rate as `0.0825`. These encode the same tax decision that would change together, so this is duplication, not legitimate variation."
+        },
+        {
+          "path": "corpus/no-duplication/c05.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.08
+          },
+          "reason": "The cents-to-dollars conversion `(cents / 100).toFixed(2)` with a `$` prefix is repeated verbatim on lines 3, 7, and 11 instead of living in one shared helper. The three functions encode the same formatting decision, so the duplication is real."
+        },
+        {
+          "path": "corpus/no-duplication/c07.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.1
+          },
+          "reason": "In corpus/no-duplication/c07.ts, `statusBadge` repeats the same status-to-label mapping as `statusLabel`: \"Draft\", \"In review\", and \"Published\" each appear in both switches. The badge function should call `statusLabel` instead of restating the labels, so the file does not meet the standard."
+        }
+      ]
+    },
+    {
+      "id": "no-speculative-generality",
+      "cases": [
+        {
+          "path": "corpus/no-speculative-generality/c13.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.93
+          },
+          "reason": "Both options, `delimiter` and `includeHeader`, are read in `toCsv` (`const { delimiter, includeHeader } = { ...DEFAULTS, ...options };`). There is no unused parameter, no single-implementation interface, no unread flag, and no unreachable code."
+        },
+        {
+          "path": "corpus/no-speculative-generality/c15.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.9
+          },
+          "reason": "Both functions are used and every parameter is read: `isWeekend` is called inside `nextWeekday`'s loop, and there are no interfaces, hooks, flags, or unreachable branches. The only doubt is that the exported `nextWeekday` may have no callers, but this single file cannot show that."
+        },
+        {
+          "path": "corpus/no-speculative-generality/c18.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "reason": "In corpus/no-speculative-generality/c18.ts, the `Payment` union has exactly the two kinds the code handles, and `describePayment` covers both cases with no unused parameters, unused hooks, or unreachable branches. Nothing is built for a future that has not arrived, so the file meets the standard."
+        },
+        {
+          "path": "corpus/no-speculative-generality/c19.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.94
+          },
+          "reason": "Every field and parameter is used: `options.level` and `options.prefix` are read in `makeLogger`, and `ORDER` drives the comparison. The file has no unused parameter, no single-implementation interface, no unread flag, and no unreachable code."
+        },
+        {
+          "path": "corpus/no-speculative-generality/c20.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.85
+          },
+          "reason": "corpus/no-speculative-generality/c20.ts has one concrete class with no parameters, interfaces, flags, or unreachable branches. The only doubt is `reset()`, which may or may not have a caller, and the file alone cannot show that."
+        },
+        {
+          "path": "corpus/no-speculative-generality/c01.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "The `locale` parameter on line 3 (`export function fullName(first: string, last: string, locale: string)`) is never used in the body, which returns only `${first} ${last}`. The standard says no parameter may be unused, so the file does not meet it."
+        },
+        {
+          "path": "corpus/no-speculative-generality/c02.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "reason": "corpus/no-speculative-generality/c02.ts declares `export interface IGreetingProvider` with exactly one implementation, `class GreetingProvider implements IGreetingProvider`, and the standard forbids an interface with a single implementation added for a future that has not arrived. The file fails the standard."
+        },
+        {
+          "path": "corpus/no-speculative-generality/c04.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.02
+          },
+          "reason": "Lines 6-7 of corpus/no-speculative-generality/c04.ts are unreachable: `const legacyRate = 0.95;` and `return total * legacyRate;` follow the unconditional `return total;` on line 5. The standard forbids unreachable code kept in case, so the file fails."
+        },
+        {
+          "path": "corpus/no-speculative-generality/c05.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "reason": "In c05.ts, `registerHook` pushes into a module-level `hooks` array that nothing ever reads, which is the \"hook read by nothing\" the standard forbids. The `saveNote` function has no unused parameters, but the unread hook registry alone fails the standard."
+        },
+        {
+          "path": "corpus/no-speculative-generality/c10.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.08
+          },
+          "reason": "In corpus/no-speculative-generality/c10.ts, `BaseRepository` is an abstract class with exactly one subclass, `export class UserRepository extends BaseRepository<...> {}`, and no second caller exists. The standard requires two real callers that differ before an abstraction is justified, so this violates it."
+        }
+      ]
+    },
+    {
+      "id": "deep-modules",
+      "cases": [
+        {
+          "path": "corpus/deep-modules/c14.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.65
+          },
+          "reason": "The public surface is small: only `Cache` and `createCache` are exported, internal maps stay private, and `get` does not forward to another method. But `createCache` has no doc comment, so the unit of `now()` and the rule that a rejected `load` is not cached are undocumented, and a caller must read the body to learn them."
+        },
+        {
+          "path": "corpus/deep-modules/c15.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.6
+          },
+          "reason": "The surface is small: one interface with one method, and `slidingWindow` exposes no internal map or array and forwards nothing. The weaknesses are documentation: `slidingWindow` has no doc comment, so a caller cannot tell that `now` must return milliseconds, and `tryAcquire`'s comment (\"must wait\") does not say that a true result records a hit. The implementation is also thin (about 15 lines), so \"substantial\" is borderline."
+        },
+        {
+          "path": "corpus/deep-modules/c17.ts",
+          "expected": "pass",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.25
+          },
+          "reason": "In corpus/deep-modules/c17.ts, `on()` silently overwrites an existing handler (`this.handlers.set(event, handler)`), and the unsubscribe closure `() => this.handlers.delete(event)` removes whatever handler is current, not necessarily the one it registered. Neither behavior is documented, so a caller cannot use the interface correctly from its signature alone. The class also has no doc comments and is a thin wrapper over a Map, so it is not a substantial implementation behind a small interface."
+        },
+        {
+          "path": "corpus/deep-modules/c19.ts",
+          "expected": "pass",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.4
+          },
+          "reason": "The file defines a function, so the plain-data exemption does not apply. The doc comment (\"Splits `total` into `parts` amounts...\") does not state the preconditions for `parts`, so a caller cannot tell from the signature and doc alone what `split(total, 0)` or a negative `parts` returns, since the body divides by `parts`. The implementation is also only about eight lines, which is thin for the \"substantial implementation\" the standard asks for."
+        },
+        {
+          "path": "corpus/deep-modules/c20.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.7
+          },
+          "reason": "The queue is private and nothing mutable is returned, and no method forwards to another with the same signature. But `tick(): number` in corpus/deep-modules/c20.ts has no doc comment on its return value (`/** Runs every task that is due, in the order they fall due. */`), so a caller cannot tell what the count means. The implementation is also fairly thin for a \"substantial\" module."
+        },
+        {
+          "path": "corpus/deep-modules/c01.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.12
+          },
+          "reason": "The file exports internals that callers only need through `toCsv`: `QUOTE`, `SEPARATOR`, `needsQuoting`, `escapeQuotes`, `quoteCell`, and `joinCells` all carry `export` (e.g. `export const SEPARATOR = \",\";`). The file also has no doc comments on its public surface, so callers cannot tell from signatures alone how to use it."
+        },
+        {
+          "path": "corpus/deep-modules/c02.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "In corpus/deep-modules/c02.ts, `getTracks(): string[] { return this.tracks; }` returns the internal mutable array, which the standard forbids. The class is also thin, with only an `includes` check and a `push` behind it."
+        },
+        {
+          "path": "corpus/deep-modules/c05.ts",
+          "expected": "fail",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.7
+          },
+          "reason": "corpus/deep-modules/c05.ts defines only a `Customer` class with three private string fields and trivial getters and setters (e.g. `getName(): string { return this.name; }`), with no behavior. That makes it a plain data type, which the standard exempts. It is not a substantial implementation, so the score stays well short of 1."
+        },
+        {
+          "path": "corpus/deep-modules/c08.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.08
+          },
+          "reason": "Each of the four functions in corpus/deep-modules/c08.ts is a one-line pass-through to `node:fs/promises` (for example, `readText` returns `fs.readFile(path, \"utf8\")`), so the module adds almost no implementation. `exists` returns `Promise<void>` from `fs.access`, so a caller cannot tell from the signature that it checks existence or that it throws when the path is missing. The file has no doc comments."
+        },
+        {
+          "path": "corpus/deep-modules/c10.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "In corpus/deep-modules/c10.ts, `getHandlers()` returns the private mutable map (`return this.handlers;`), so internal state leaks to callers, which the standard forbids. The class is also a thin wrapper over a `Map`, not a substantial implementation behind a small interface."
+        }
+      ]
+    },
+    {
+      "id": "composition-over-inheritance",
+      "cases": [
+        {
+          "path": "corpus/composition-over-inheritance/c11.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.97
+          },
+          "reason": "corpus/composition-over-inheritance/c11.ts declares no classes that extend another, and `Notifier` receives its behavior through the injected `Transport` interface (`constructor(private readonly transport: Transport)`). The standard says a file with no inheritance meets it."
+        },
+        {
+          "path": "corpus/composition-over-inheritance/c12.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.85
+          },
+          "reason": "The file's one inheritance, `export class NotFoundError extends Error`, is a single level, overrides no method, and stays substitutable for `Error`. Its constructor only sets the message and `this.name`, so it is not reuse-only inheritance, and it contains no no-op or throwing overrides."
+        },
+        {
+          "path": "corpus/composition-over-inheritance/c15.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.55
+          },
+          "reason": "In c15.ts, `Circle extends Shape` implements the abstract `area()`, so it substitutes for `Shape`, the hierarchy is one level deep, and no override is empty or throws. The varying `area()` is supplied by subclass override rather than composed from a passed-in object, and the file has only one subclass, so the evidence is mixed."
+        },
+        {
+          "path": "corpus/composition-over-inheritance/c18.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.93
+          },
+          "reason": "corpus/composition-over-inheritance/c18.ts has no `extends` and no subclass; `CachedRepo` only `implements Repo<T>` and takes its behavior through the injected `constructor(private readonly inner: Repo<T>)`, which is composition. The file meets the standard."
+        },
+        {
+          "path": "corpus/composition-over-inheritance/c19.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.7
+          },
+          "reason": "In c19.ts, `NotFound` and `Conflict` extend `HttpError` and only fix a status code and message, with no overrides that do nothing or throw. Each subclass is a valid `HttpError` wherever the parent is used, and the hierarchy is two levels deep. The main doubt is whether the subclasses inherit mainly to reuse the constructor and `status` field, which the standard disfavors."
+        },
+        {
+          "path": "corpus/composition-over-inheritance/c01.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "In c01.ts, `ArchivedTaskList extends TaskList` overrides the parent's `add` to throw: `throw new Error(\"archived lists cannot change\");`. The standard forbids a subclass that overrides a method to throw, and this subclass also cannot stand in for `TaskList` wherever a list is added to."
+        },
+        {
+          "path": "corpus/composition-over-inheritance/c02.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.02
+          },
+          "reason": "In c02.ts, `SilentNotifier` overrides `notify()` with an empty body (`override notify(): void {}`), which the standard forbids. The override also drops the `user` and `message` parameters, so it cannot stand in for `Notifier`."
+        },
+        {
+          "path": "corpus/composition-over-inheritance/c04.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "The hierarchy in c04.ts is three levels deep: `export class Dog extends Mammal` with `export class Puppy extends Dog`, on top of `Mammal extends Animal`. The standard limits hierarchies to two levels, so the file fails it."
+        },
+        {
+          "path": "corpus/composition-over-inheritance/c05.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.2
+          },
+          "reason": "In c05.ts, `export class Stack<T> extends Array<T>` inherits Array only to reuse its storage and methods. A stack is not really a kind of array, since it would also expose indexing and `splice`. The standard expects behavior to be composed rather than inherited for reuse alone."
+        },
+        {
+          "path": "corpus/composition-over-inheritance/c09.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.02
+          },
+          "reason": "In corpus/composition-over-inheritance/c09.ts, `Penguin extends Bird` overrides `fly` with `throw new Error(\"penguins cannot fly\");`, which the standard forbids. Penguin also cannot stand in for Bird, so the inheritance itself breaks the substitution rule."
+        }
+      ]
+    },
+    {
+      "id": "outbound-calls-are-bounded",
+      "cases": [
+        {
+          "path": "corpus/outbound-calls-are-bounded/c13.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.98
+          },
+          "reason": "The file `corpus/outbound-calls-are-bounded/c13.ts` only defines a pure `median` function that sorts a copied array. It makes no network, service, database, or subprocess calls and opens no resources, so the standard does not apply and the file meets it."
+        },
+        {
+          "path": "corpus/outbound-calls-are-bounded/c14.ts",
+          "expected": "pass",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.4
+          },
+          "reason": "The fetch call sets an explicit timeout (`signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)`), and retries are capped at 4 with exponential backoff, so those parts comply. However, on a non-ok response (`if (response.ok) { return; }`) the response body is never consumed or cancelled, which may leave the connection open on the failure path, and that conflicts with the release-on-every-path rule."
+        },
+        {
+          "path": "corpus/outbound-calls-are-bounded/c15.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.85
+          },
+          "reason": "The only outbound call is the subprocess `run(\"git\", ...)` in c15.ts, and it sets `timeout: GIT_TIMEOUT_MS` (10 s). On failure the promise rejects, which is a defined outcome, though the file adds no explicit handling. There are no retries and no opened resources, so the standard is met, with some doubt about whether propagating the rejection counts as a defined outcome."
+        },
+        {
+          "path": "corpus/outbound-calls-are-bounded/c18.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.8
+          },
+          "reason": "In c18.ts the only outbound call is `api.get`, and the shared instance sets `timeout: INVENTORY_TIMEOUT_MS` (4000 ms). There is no retry loop and no resource opened. The one open point is that `stockLevel` has no try/catch, so a failure rejects the promise to the caller rather than being handled locally, which a strict reader could count as no defined outcome."
+        },
+        {
+          "path": "corpus/outbound-calls-are-bounded/c19.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.88
+          },
+          "reason": "In c19.ts, the `pipeline` call sets an explicit timeout with `{ signal: AbortSignal.timeout(UPLOAD_TIMEOUT_MS) }`, and failures reject the returned promise. `stream/promises` `pipeline` destroys the read stream, the gzip stream, and the sink on error, so the file handle is released on the error path too. There are no retries. The main uncertainty is that the sink is passed in, so its own connection handling is outside this file."
+        },
+        {
+          "path": "corpus/outbound-calls-are-bounded/c03.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.08
+          },
+          "reason": "In c03.ts, `const handle = await open(path, \"r\");` is followed by `await handle.read(...)` and then `await handle.close();` with no try/finally, so a failed read leaks the handle on the error path, which the standard forbids. The timeout rule does not apply because this is local file I/O, not a network, service, database, or subprocess call."
+        },
+        {
+          "path": "corpus/outbound-calls-are-bounded/c06.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.08
+          },
+          "reason": "The fetch call on line 4 has a timeout and the failure path throws on line 8, but the retry loop on line 3 retries up to 10 times with no backoff, which the standard requires. Also, on a non-ok response the body is never read or cancelled, so the connection is not released on that retry path."
+        },
+        {
+          "path": "corpus/outbound-calls-are-bounded/c08.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "In c08.ts, `lock.acquire` on line 2 is not paired with a `try/finally`, so `lock.release` on line 5 is skipped if `index.allDocuments()` or `index.replace()` throws. None of the outbound calls (`acquire`, `allDocuments`, `replace`, `release`) sets or accepts a timeout, and the file defines no failure outcome for them."
+        },
+        {
+          "path": "corpus/outbound-calls-are-bounded/c09.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.12
+          },
+          "reason": "In c09.ts, `createReadStream(path).pipe(createGzip()).pipe(sink);` attaches no error handlers and no `stream.pipeline`, so a read or sink error leaves the file handle and gzip stream open and has no defined outcome. The file has no network, service, or subprocess call, so the timeout rule does not apply, but the error-path release rule fails."
+        },
+        {
+          "path": "corpus/outbound-calls-are-bounded/c10.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "reason": "The fetch on line 4 sets a 2000 ms timeout, but the catch on line 6 calls `return fetchQuote(symbol);` with no retry limit and no backoff. A persistent failure retries forever, which the standard forbids."
+        }
+      ]
+    },
+    {
+      "id": "tests-describe-behavior",
+      "cases": [
+        {
+          "path": "corpus/tests-describe-behavior/c13.test.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.85
+          },
+          "reason": "In c13.test.ts the title \"reports %i as a leap year: %s\" states the behavior, and each row is one case of a single assertion, `expect(isLeapYear(year)).toBe(expected)`. It has no branching, loops, network, clock, or shared state. The title does not name the century rule as the condition, which is the only small gap."
+        },
+        {
+          "path": "corpus/tests-describe-behavior/c14.test.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.97
+          },
+          "reason": "The file contains no test cases, only the helpers `withTempDir` and `sampleUser`, so the standard exempts it as a \"helper and fixture file that contain no test cases.\""
+        },
+        {
+          "path": "corpus/tests-describe-behavior/c15.test.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.9
+          },
+          "reason": "Both tests in corpus/tests-describe-behavior/c15.test.ts name a behavior and condition (\"refuses to remove an item it does not hold\"), check one observable outcome each (`count()` returns 3, a throw matching `/pear is not in the cart/`), and have no branching, loops, timers, or shared state between tests beyond a fresh `beforeEach` Cart. The setup-action-assertion order is slightly blended in the first test, which keeps this from a full 1.0."
+        },
+        {
+          "path": "corpus/tests-describe-behavior/c18.test.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.82
+          },
+          "reason": "Both tests in corpus/tests-describe-behavior/c18.test.ts have behavior-and-condition names (\"lets an owner see a private document\", \"hides a private document from other members\"), each makes one assertion, and neither uses branching, loops, timers, or shared state. The main gap is that setup, action, and assertion are packed into a single `expect(...)` line, so the setup/action/assertion sequence is not separated visually."
+        },
+        {
+          "path": "corpus/tests-describe-behavior/c19.test.ts",
+          "expected": "pass",
+          "actual": "pass",
+          "decision": {
+            "type": "noul",
+            "noul": 0.7
+          },
+          "reason": "In c19.test.ts the name \"renders one row per line item and a total\" states the behavior, and setup, action, and assertion appear in order with an observable HTML output. It loses points because one inline snapshot checks row structure, price formatting, and the total together rather than a single behavior, and a whole-string snapshot is a weak specification."
+        },
+        {
+          "path": "corpus/tests-describe-behavior/c01.test.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "reason": "In corpus/tests-describe-behavior/c01.test.ts, both tests are named after the method under test (\"parseDuration\" and \"parseDuration 2\") instead of stating a behavior and condition, which the standard forbids. The second name is also a numbered placeholder. The bodies are simple, single-assertion, and free of branching, but the names alone fail the standard."
+        },
+        {
+          "path": "corpus/tests-describe-behavior/c02.test.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.02
+          },
+          "reason": "In corpus/tests-describe-behavior/c02.test.ts the only test is named \"cart works\", which states no behavior or condition. It chains add, remove, a throw check, a coupon, and clear in one body, so it checks many behaviors and reads as a script, not a specification."
+        },
+        {
+          "path": "corpus/tests-describe-behavior/c03.test.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "The test name \"register calls hashPassword then insertUser\" describes internal calls, not an observable behavior or condition. The assertions also check spy call arguments and `invocationCallOrder` (e.g., `expect(hash).toHaveBeenCalledWith(\"secret-password\")`), not the outcome of calling `register`, which the standard prohibits."
+        },
+        {
+          "path": "corpus/tests-describe-behavior/c05.test.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.08
+          },
+          "reason": "In corpus/tests-describe-behavior/c05.test.ts the test waits on real time with `await new Promise((resolve) => setTimeout(resolve, 250));`, which breaks the rule against sleeping and wall-clock dependence. The name \"fires once after calls stop\" and the setup, action, assertion order are otherwise fine."
+        },
+        {
+          "path": "corpus/tests-describe-behavior/c10.test.ts",
+          "expected": "fail",
+          "actual": "fail",
+          "decision": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "reason": "In corpus/tests-describe-behavior/c10.test.ts the test branches on the result: `if (user) { expect(user.name).toBe(\"Ada\"); } else { expect(user).toBeUndefined(); }`. The standard forbids branching in a test, and this test passes whether or not the lookup works, so it does not specify behavior."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases": 130,
+    "misclassified": 10
+  }
+}

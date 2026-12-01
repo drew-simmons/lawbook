@@ -1,0 +1,20 @@
+c01.ts	fail	computes totals and prints the report in one function
+c02.ts	fail	boolean flag selects between two renderings
+c03.ts	fail	comment-marked sections: validate, save, email
+c04.ts	fail	six parameters
+c05.ts	fail	fetch, CSV parsing details, and database writes at mixed levels
+c06.ts	fail	validateEmail also normalizes and saves; does more than its name
+c07.ts	fail	hand-written bubble sort beside a high-level send; two levels of abstraction
+c08.ts	fail	blank-line sections: parse args, read file, count, print
+c09.ts	fail	computes tax and totals while building HTML
+c10.ts	fail	auth, parsing, business rule, and response formatting in one handler
+c11.ts	pass	compute and format split into two functions
+c12.ts	pass	entry point that calls the steps in order, exempt
+c13.ts	pass	tiny pure functions with three parameters
+c14.ts	pass	one formatting job
+c15.ts	pass	small single-purpose methods
+c16.ts	pass	one parsing loop at one level of abstraction
+c17.ts	pass	options object, no boolean flag; one job
+c18.ts	pass	pipeline of named steps
+c19.ts	pass	thin adapter that reads and parses JSON
+c20.ts	pass	builder with an options object

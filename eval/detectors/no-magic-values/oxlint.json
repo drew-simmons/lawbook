@@ -1,0 +1,18 @@
+{
+  "categories": { "correctness": "off" },
+  "plugins": [],
+  "rules": {
+    "no-magic-numbers": [
+      "error",
+      {
+        "ignore": [0, 1, -1, 2, 10, 24, 60, 100, 1000],
+        "ignoreArrayIndexes": true,
+        "ignoreDefaultValues": true,
+        "ignoreEnums": true,
+        "ignoreNumericLiteralTypes": true,
+        "ignoreTypeIndexes": true,
+        "detectObjects": false
+      }
+    ]
+  }
+}

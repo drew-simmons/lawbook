@@ -1,0 +1,33 @@
+id: compound-condition
+rule:
+  kind: parenthesized_expression
+  inside:
+    any: [{ kind: if_statement }, { kind: while_statement }]
+    field: condition
+  has:
+    stopBy: end
+    matches: logical
+    has:
+      stopBy: end
+      matches: logical
+      has:
+        stopBy: end
+        matches: logical
+utils:
+  logical:
+    kind: binary_expression
+    has: { field: operator, regex: '^(&&|\|\|)$' }
+---
+id: main-path-in-if
+rule:
+  kind: if_statement
+  all:
+    - has:
+        field: consequence
+        has: { nthChild: 4 }
+    - has:
+        field: alternative
+        has:
+          kind: statement_block
+          has: { any: [{ kind: return_statement }, { kind: throw_statement }] }
+          not: { has: { nthChild: 2 } }

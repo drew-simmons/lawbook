@@ -1,0 +1,14 @@
+{
+  "name": "lawbook-eval",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "score": "node run.ts",
+    "config": "node build-config.ts"
+  },
+  "devDependencies": {
+    "@ast-grep/napi": "^0.51.3",
+    "jscpd": "^5.4.3",
+    "yaml": "^2.9.1"
+  }
+}

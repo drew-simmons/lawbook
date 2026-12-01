@@ -1,0 +1,20 @@
+c01.ts	fail	four nested ifs; preconditions should return early
+c02.ts	fail	arrow-shaped validation, main path three levels deep instead of guard clauses
+c03.ts	fail	unnamed compound condition that needs thought
+c04.ts	fail	while/try/if/for/if nests five blocks deep
+c05.ts	fail	whole main path inside if, null return in trailing else instead of early return
+c06.ts	fail	negated compound condition nobody can read aloud
+c07.ts	fail	callbacks and ifs nest four levels
+c08.ts	fail	try/if/for/if/if nests five levels
+c09.ts	fail	else { if { if { if } } } nests five levels in a loop
+c10.ts	fail	loop condition is an unnamed compound expression with a nested negation
+c11.ts	pass	guard clauses then a straight main path
+c12.ts	pass	switch inside a loop is nesting the language forces; three levels at most
+c13.ts	pass	compound condition split into named booleans
+c14.ts	pass	two-level grid loop
+c15.ts	pass	reducer with early returns
+c16.ts	pass	try with one if inside
+c17.ts	pass	short conditions that read aloud
+c18.ts	pass	small methods each with one guard
+c19.ts	pass	recursive walk two levels deep
+c20.ts	pass	many flat early returns; high branch count but no nesting
