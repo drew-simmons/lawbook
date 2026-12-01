@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../lawbook.schema.json
+version: 1
+extends: ../../examples/clean-code.lawbook.yaml
+# The eval is benchmark tooling with a deliberately bad corpus; docs has its own tooling.
+ignore: ["**/node_modules/**", "**/.git/**", "eval/**", "docs/**"]
+llm:
+  # A Claude Code turn judges a few changed files across 10 rules.
+  concurrency: 8
+  maxRequests: 60
+rules: []

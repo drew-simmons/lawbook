@@ -437,6 +437,35 @@ Or with `lawbook` installed globally:
       language: system
 ```
 
+Claude Code hooks, in `.claude/settings.json`. Run the deterministic rules
+after every edit and the `standard` rules once per turn, on the lines the
+turn changed:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [{ "type": "command", "command": "jq -r '.tool_input.file_path' | xargs lawbook check . --no-llm --files >&2 || exit 2", "timeout": 10 }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [{ "type": "command", "command": "jq -e '.stop_hook_active' >/dev/null && exit 0; lawbook check . --changed --changed-lines >&2 || exit 2", "timeout": 180 }]
+      }
+    ]
+  }
+}
+```
+
+Exit code `2` hands stderr back to Claude, so it fixes the findings before
+it stops. `stop_hook_active` is true when Claude is already fixing them, so
+the Stop hook runs at most once per turn. A cold turn costs one request per
+changed file per `standard` rule, about 45 seconds for 10 requests with
+`claude -p`. A turn with unchanged files is answered from the cache. Name the
+rules with `--only` to keep the Stop hook to the ones only a model can judge.
+
 Persist `node_modules/.cache/lawbook` between CI jobs with a cache action
 so unchanged files cost no request.
 
