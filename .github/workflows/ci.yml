@@ -70,4 +70,5 @@ jobs:
       - name: Generate coverage
         run: pnpm run coverage
       - name: Enforce CRAP score
-        run: poly-crap --language typescript --coverage coverage/lcov.info --threshold 5 --fail-above --color always
+        # eval/ is a benchmark outside the package; its corpus is deliberately bad code.
+        run: poly-crap --language typescript --coverage coverage/lcov.info --threshold 5 --fail-above --color always --exclude 'eval/**'

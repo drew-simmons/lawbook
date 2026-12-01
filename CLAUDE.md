@@ -43,7 +43,7 @@ Score the package with poly-crap, which is also the CI gate:
 
 ```sh
 pnpm run coverage
-poly-crap --language typescript --coverage coverage/lcov.info --threshold 5 --fail-above
+poly-crap --language typescript --coverage coverage/lcov.info --threshold 5 --fail-above --exclude 'eval/**'
 ```
 
 The Node.js version is pinned to 24 in `.node-version`; the package supports
