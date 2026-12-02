@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/drew-simmons/lawbook/compare/v0.4.0...v0.4.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **ci:** leave eval/ out of the CRAP gate ([4d5e10c](https://github.com/drew-simmons/lawbook/commit/4d5e10cf262e6278cf6c97ad09f43671804bad63))
+* **ci:** test on macos-15, since GitHub retired the macos-14 runner ([00ec5ae](https://github.com/drew-simmons/lawbook/commit/00ec5ae6a137cedf027e56c029922701e7f3b8eb))
+
 ## [0.4.0](https://github.com/drew-simmons/lawbook/compare/v0.3.1...v0.4.0) (2026-10-10)
 
 
